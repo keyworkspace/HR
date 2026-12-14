@@ -1,0 +1,1101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#f3f0e9">
+
+  <title>Catálogo | Hernández & Romero</title>
+
+  <meta
+    name="description"
+    content="Descubre la propuesta de moda de Hernández & Romero. Explora nuestras colecciones y consulta nuestras opciones de personalización textil."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    /* =====================================================
+       H&R — CATÁLOGO
+       ===================================================== */
+
+    .catalog-page {
+      --catalog-ink: #171715;
+      --catalog-dark: #22221f;
+      --catalog-cream: #f3f0e9;
+      --catalog-soft: #e9e5dc;
+      --catalog-white: #ffffff;
+      --catalog-gray: #77766f;
+      --catalog-gold: #b5a17d;
+
+      width: 100%;
+      overflow: hidden;
+      background: var(--catalog-cream);
+      color: var(--catalog-ink);
+      font-family: "Inter", sans-serif;
+    }
+
+    .catalog-page *,
+    .catalog-page *::before,
+    .catalog-page *::after {
+      box-sizing: border-box;
+    }
+
+    .catalog-page img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .catalog-page a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .catalog-page .page-shell {
+      width: min(1240px, calc(100% - 100px));
+      margin-inline: auto;
+    }
+
+    /* INTRODUCCIÓN */
+
+    .catalog-intro {
+      padding: 110px 0 95px;
+      text-align: center;
+    }
+
+    .catalog-eyebrow {
+      display: inline-block;
+      margin-bottom: 26px;
+      color: var(--catalog-gray);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .catalog-title {
+      max-width: 1000px;
+      margin: 0 auto;
+      font-family: "Bodoni Moda", serif;
+      font-size: clamp(56px, 8vw, 105px);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -3px;
+    }
+
+    .catalog-title em {
+      color: var(--catalog-gold);
+      font-weight: 400;
+    }
+
+    .catalog-description {
+      max-width: 550px;
+      margin: 30px auto 0;
+      color: #66645e;
+      font-size: 13px;
+      line-height: 1.95;
+    }
+
+    /* ÁREA DE EXPLORACIÓN */
+
+    .catalog-exploration {
+      padding-bottom: 120px;
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      padding: 24px 0;
+      border-top: 1px solid #d7d2c8;
+      border-bottom: 1px solid #d7d2c8;
+    }
+
+    .catalog-toolbar-label {
+      color: var(--catalog-ink);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .catalog-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .catalog-filters button {
+      min-height: 37px;
+      padding: 9px 17px;
+      border: 1px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: #77766f;
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.7px;
+      cursor: pointer;
+      transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .catalog-filters button:hover {
+      border-color: #c9c2b5;
+      color: var(--catalog-ink);
+    }
+
+    .catalog-filters button[aria-pressed="true"] {
+      border-color: var(--catalog-ink);
+      background: var(--catalog-ink);
+      color: var(--catalog-white);
+    }
+
+    .catalog-filters button:focus-visible,
+    .catalog-card:focus-visible,
+    .catalog-cta-link:focus-visible {
+      outline: 2px solid var(--catalog-gold);
+      outline-offset: 4px;
+    }
+
+    /* CUADRÍCULA */
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px 25px;
+      padding-top: 38px;
+    }
+
+    .catalog-card {
+      display: block;
+      min-width: 0;
+      background: transparent;
+      color: var(--catalog-ink);
+    }
+
+    .catalog-card[hidden] {
+      display: none !important;
+    }
+
+    .catalog-card-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--catalog-soft);
+    }
+
+    .catalog-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .catalog-card:hover .catalog-card-image img {
+      transform: scale(1.045);
+    }
+
+    .catalog-card-index {
+      position: absolute;
+      top: 17px;
+      left: 17px;
+      padding: 8px 11px;
+      background: rgba(243, 240, 233, 0.94);
+      color: var(--catalog-ink);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    .catalog-card-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 20px 0 0;
+    }
+
+    .catalog-card-copy {
+      min-width: 0;
+    }
+
+    .catalog-card-category {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--catalog-gray);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    .catalog-card h2 {
+      margin: 0;
+      font-family: "Bodoni Moda", serif;
+      font-size: clamp(23px, 2.3vw, 30px);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .catalog-card-description {
+      margin: 10px 0 0;
+      color: #77766f;
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .catalog-card-arrow {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 35px;
+      height: 35px;
+      margin-top: 8px;
+      border: 1px solid #d7d2c8;
+      transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .catalog-card-arrow img {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+
+    .catalog-card:hover .catalog-card-arrow {
+      border-color: var(--catalog-ink);
+      background: var(--catalog-ink);
+    }
+
+    .catalog-card:hover .catalog-card-arrow img {
+      filter: invert(1);
+      transform: translateX(3px);
+    }
+
+    /* ESTADO VACÍO */
+
+    .catalog-empty {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .catalog-empty[hidden] {
+      display: none !important;
+    }
+
+    .catalog-empty h2 {
+      margin: 0;
+      font-family: "Bodoni Moda", serif;
+      font-size: 34px;
+      font-weight: 400;
+    }
+
+    .catalog-empty p {
+      margin-top: 14px;
+      color: var(--catalog-gray);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* BLOQUE DE PERSONALIZACIÓN */
+
+    .catalog-personalization {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 540px;
+      background: var(--catalog-soft);
+    }
+
+    .catalog-personalization-image {
+      min-height: 540px;
+      overflow: hidden;
+      background: #d5d0c6;
+    }
+
+    .catalog-personalization-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .catalog-personalization-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 75px clamp(35px, 7vw, 100px);
+    }
+
+    .catalog-personalization-copy .catalog-eyebrow {
+      margin-bottom: 22px;
+    }
+
+    .catalog-personalization-copy h2 {
+      max-width: 520px;
+      margin: 0;
+      font-family: "Bodoni Moda", serif;
+      font-size: clamp(42px, 5vw, 65px);
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    .catalog-personalization-copy h2 em {
+      color: var(--catalog-gold);
+      font-weight: 400;
+    }
+
+    .catalog-personalization-copy p {
+      max-width: 440px;
+      margin: 24px 0 0;
+      color: #66645e;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    .catalog-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 32px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--catalog-ink);
+      color: var(--catalog-ink);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    .catalog-cta-link img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+
+    .catalog-cta-link:hover img {
+      transform: translateX(5px);
+    }
+
+    /* CIERRE */
+
+    .catalog-closing {
+      padding: 115px 24px 125px;
+      background: var(--catalog-dark);
+      color: var(--catalog-white);
+      text-align: center;
+    }
+
+    .catalog-closing .catalog-eyebrow {
+      color: var(--catalog-gold);
+    }
+
+    .catalog-closing h2 {
+      max-width: 780px;
+      margin: 0 auto;
+      font-family: "Bodoni Moda", serif;
+      font-size: clamp(46px, 7vw, 80px);
+      font-weight: 400;
+      line-height: 1.06;
+    }
+
+    .catalog-closing h2 em {
+      color: var(--catalog-gold);
+      font-weight: 400;
+    }
+
+    .catalog-closing p {
+      max-width: 450px;
+      margin: 24px auto 0;
+      color: #c6c3bb;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .catalog-closing .catalog-cta-link {
+      margin-top: 38px;
+      border-color: var(--catalog-gold);
+      color: var(--catalog-white);
+    }
+
+    .catalog-closing .catalog-cta-link img {
+      filter: invert(1);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .catalog-page .page-shell {
+        width: calc(100% - 64px);
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 22px;
+      }
+
+      .catalog-personalization-copy {
+        padding: 55px 40px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .catalog-page .page-shell {
+        width: calc(100% - 44px);
+      }
+
+      .catalog-intro {
+        padding: 85px 0 70px;
+      }
+
+      .catalog-title {
+        font-size: clamp(49px, 11vw, 78px);
+        letter-spacing: -2px;
+      }
+
+      .catalog-description {
+        max-width: 460px;
+        font-size: 12px;
+      }
+
+      .catalog-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 17px;
+      }
+
+      .catalog-filters {
+        justify-content: flex-start;
+        width: 100%;
+        gap: 5px;
+      }
+
+      .catalog-filters button {
+        padding-inline: 12px;
+      }
+
+      .catalog-exploration {
+        padding-bottom: 85px;
+      }
+
+      .catalog-grid {
+        gap: 35px 18px;
+        padding-top: 28px;
+      }
+
+      .catalog-card h2 {
+        font-size: 25px;
+      }
+
+      .catalog-card-info {
+        gap: 8px;
+      }
+
+      .catalog-card-arrow {
+        width: 30px;
+        height: 30px;
+      }
+
+      .catalog-personalization {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-personalization-image {
+        min-height: 360px;
+        height: 360px;
+      }
+
+      .catalog-personalization-copy {
+        padding: 70px 32px 80px;
+      }
+
+      .catalog-closing {
+        padding: 90px 22px 100px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .catalog-page .page-shell {
+        width: calc(100% - 36px);
+      }
+
+      .catalog-intro {
+        padding-top: 70px;
+      }
+
+      .catalog-title {
+        font-size: 47px;
+      }
+
+      .catalog-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+      .catalog-description {
+        font-size: 11px;
+      }
+
+      .catalog-filters {
+        gap: 3px;
+      }
+
+      .catalog-filters button {
+        min-height: 34px;
+        padding: 8px 9px;
+        font-size: 9px;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 13px;
+      }
+
+      .catalog-card-image {
+        aspect-ratio: 3 / 4;
+      }
+
+      .catalog-card-index {
+        top: 9px;
+        left: 9px;
+        padding: 6px 8px;
+        font-size: 8px;
+      }
+
+      .catalog-card-info {
+        padding-top: 14px;
+      }
+
+      .catalog-card-category {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      .catalog-card h2 {
+        font-size: 21px;
+      }
+
+      .catalog-card-description {
+        font-size: 10px;
+      }
+
+      .catalog-card-arrow {
+        width: 26px;
+        height: 26px;
+        margin-top: 3px;
+      }
+
+      .catalog-card-arrow img {
+        width: 11px;
+        height: 11px;
+      }
+
+      .catalog-personalization-image {
+        height: 300px;
+        min-height: 300px;
+      }
+
+      .catalog-personalization-copy {
+        padding: 60px 23px 68px;
+      }
+
+      .catalog-personalization-copy h2 {
+        font-size: 43px;
+      }
+
+      .catalog-closing h2 {
+        font-size: 46px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .catalog-page .page-shell {
+        width: calc(100% - 28px);
+      }
+
+      .catalog-title {
+        font-size: 40px;
+      }
+
+      .catalog-filters {
+        gap: 0;
+      }
+
+      .catalog-filters button {
+        padding-inline: 7px;
+        font-size: 8px;
+      }
+
+      .catalog-card h2 {
+        font-size: 18px;
+      }
+
+      .catalog-card-description {
+        font-size: 9px;
+      }
+
+      .catalog-card-arrow {
+        display: none;
+      }
+
+      .catalog-personalization-copy h2,
+      .catalog-closing h2 {
+        font-size: 38px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .catalog-page *,
+      .catalog-page *::before,
+      .catalog-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body data-page="catalogo">
+
+  <div data-layout="header"></div>
+
+  <main id="main-content" class="catalog-page">
+
+    <!-- INTRODUCCIÓN -->
+    <section class="catalog-intro">
+      <div class="page-shell">
+
+        <span class="catalog-eyebrow">
+          Hernández & Romero · Colecciones
+        </span>
+
+        <h1 class="catalog-title">
+          El estilo encuentra
+          <br>
+          <em>su expresión.</em>
+        </h1>
+
+        <p class="catalog-description">
+          Una propuesta que reúne prendas, complementos y posibilidades
+          de personalización. Explora distintas formas de expresar
+          tu identidad a través del estilo.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- COLECCIONES -->
+    <section class="catalog-exploration">
+      <div class="page-shell">
+
+        <div class="catalog-toolbar">
+
+          <span class="catalog-toolbar-label">
+            Explorar nuestras propuestas
+          </span>
+
+          <div
+            class="catalog-filters"
+            role="group"
+            aria-label="Filtrar colecciones"
+          >
+            <button type="button" data-filter="all" aria-pressed="true">
+              Todas
+            </button>
+
+            <button type="button" data-filter="ropa" aria-pressed="false">
+              Colecciones
+            </button>
+
+            <button type="button" data-filter="accesorios" aria-pressed="false">
+              Complementos
+            </button>
+
+            <button type="button" data-filter="otros" aria-pressed="false">
+              Especiales
+            </button>
+          </div>
+
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+
+          <!-- PROPUESTA 01 -->
+          <a
+            class="catalog-card"
+            data-category="ropa"
+            href="https://wa.me/50300000000?text=Hola%2C%20deseo%20consultar%20sobre%20Prendas%20esenciales."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Consultar sobre Prendas esenciales"
+          >
+
+            <div class="catalog-card-image">
+              <img
+                src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"
+                alt="Propuesta de moda contemporánea"
+                loading="lazy"
+              >
+
+              <span class="catalog-card-index">01</span>
+            </div>
+
+            <div class="catalog-card-info">
+              <div class="catalog-card-copy">
+                <span class="catalog-card-category">Colecciones</span>
+                <h2>Prendas esenciales</h2>
+                <p class="catalog-card-description">
+                  Propuestas versátiles para construir una identidad propia.
+                </p>
+              </div>
+
+              <span class="catalog-card-arrow" aria-hidden="true">
+                <img src="assets/flechasinfondo.svg" alt="">
+              </span>
+            </div>
+
+          </a>
+
+          <!-- PROPUESTA 02 -->
+          <a
+            class="catalog-card"
+            data-category="ropa"
+            href="https://wa.me/50300000000?text=Hola%2C%20deseo%20consultar%20sobre%20Estilo%20urbano."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Consultar sobre Estilo urbano"
+          >
+
+            <div class="catalog-card-image">
+              <img
+                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85"
+                alt="Inspiración de moda y estilo urbano"
+                loading="lazy"
+              >
+
+              <span class="catalog-card-index">02</span>
+            </div>
+
+            <div class="catalog-card-info">
+              <div class="catalog-card-copy">
+                <span class="catalog-card-category">Colecciones</span>
+                <h2>Estilo urbano</h2>
+                <p class="catalog-card-description">
+                  Una expresión contemporánea de personalidad y carácter.
+                </p>
+              </div>
+
+              <span class="catalog-card-arrow" aria-hidden="true">
+                <img src="assets/flechasinfondo.svg" alt="">
+              </span>
+            </div>
+
+          </a>
+
+          <!-- PROPUESTA 03 -->
+          <a
+            class="catalog-card"
+            data-category="accesorios"
+            href="https://wa.me/50300000000?text=Hola%2C%20deseo%20consultar%20sobre%20Complementos."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Consultar sobre Complementos"
+          >
+
+            <div class="catalog-card-image">
+              <img
+                src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85"
+                alt="Inspiración de complementos y estilo"
+                loading="lazy"
+              >
+
+              <span class="catalog-card-index">03</span>
+            </div>
+
+            <div class="catalog-card-info">
+              <div class="catalog-card-copy">
+                <span class="catalog-card-category">Complementos</span>
+                <h2>Complementos</h2>
+                <p class="catalog-card-description">
+                  Detalles que acompañan y enriquecen cada expresión.
+                </p>
+              </div>
+
+              <span class="catalog-card-arrow" aria-hidden="true">
+                <img src="assets/flechasinfondo.svg" alt="">
+              </span>
+            </div>
+
+          </a>
+
+          <!-- PROPUESTA 04 -->
+          <a
+            class="catalog-card"
+            data-category="accesorios"
+            href="https://wa.me/50300000000?text=Hola%2C%20deseo%20consultar%20sobre%20Detalles."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Consultar sobre Detalles"
+          >
+
+            <div class="catalog-card-image">
+              <img
+                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
+                alt="Inspiración de accesorios de diseño minimalista"
+                loading="lazy"
+              >
+
+              <span class="catalog-card-index">04</span>
+            </div>
+
+            <div class="catalog-card-info">
+              <div class="catalog-card-copy">
+                <span class="catalog-card-category">Complementos</span>
+                <h2>Detalles</h2>
+                <p class="catalog-card-description">
+                  Elementos que aportan personalidad a cada propuesta.
+                </p>
+              </div>
+
+              <span class="catalog-card-arrow" aria-hidden="true">
+                <img src="assets/flechasinfondo.svg" alt="">
+              </span>
+            </div>
+
+          </a>
+
+          <!-- PROPUESTA 05 -->
+          <a
+            class="catalog-card"
+            data-category="otros"
+            href="https://wa.me/50300000000?text=Hola%2C%20deseo%20consultar%20sobre%20Selecci%C3%B3n%20especial."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Consultar sobre Selección especial"
+          >
+
+            <div class="catalog-card-image">
+              <img
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85"
+                alt="Inspiración de selección de moda"
+                loading="lazy"
+              >
+
+              <span class="catalog-card-index">05</span>
+            </div>
+
+            <div class="catalog-card-info">
+              <div class="catalog-card-copy">
+                <span class="catalog-card-category">Selección especial</span>
+                <h2>Selección especial</h2>
+                <p class="catalog-card-description">
+                  Propuestas que amplían nuestro universo de estilo.
+                </p>
+              </div>
+
+              <span class="catalog-card-arrow" aria-hidden="true">
+                <img src="assets/flechasinfondo.svg" alt="">
+              </span>
+            </div>
+
+          </a>
+
+          <!-- PROPUESTA 06 -->
+          <a
+            class="catalog-card"
+            data-category="ropa"
+            href="https://wa.me/50300000000?text=Hola%2C%20deseo%20consultar%20sobre%20Nuevas%20propuestas."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Consultar sobre Nuevas propuestas"
+          >
+
+            <div class="catalog-card-image">
+              <img
+                src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=900&q=85"
+                alt="Inspiración de prendas contemporáneas"
+                loading="lazy"
+              >
+
+              <span class="catalog-card-index">06</span>
+            </div>
+
+            <div class="catalog-card-info">
+              <div class="catalog-card-copy">
+                <span class="catalog-card-category">Colecciones</span>
+                <h2>Nuevas propuestas</h2>
+                <p class="catalog-card-description">
+                  Una mirada en constante evolución sobre el estilo.
+                </p>
+              </div>
+
+              <span class="catalog-card-arrow" aria-hidden="true">
+                <img src="assets/flechasinfondo.svg" alt="">
+              </span>
+            </div>
+
+          </a>
+
+        </div>
+
+        <!-- ESTADO VACÍO -->
+        <div
+          class="catalog-empty"
+          id="catalog-empty"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <h2>Una selección por descubrir.</h2>
+          <p>No hay propuestas disponibles en esta categoría.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PERSONALIZACIÓN TEXTIL -->
+    <section class="catalog-personalization">
+
+      <div class="catalog-personalization-image">
+        <img
+          src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85"
+          alt="Camisa como soporte de personalización textil"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="catalog-personalization-copy">
+
+        <span class="catalog-eyebrow">
+          H&R · Personalización textil
+        </span>
+
+        <h2>
+          Tu identidad,
+          <em>hecha prenda.</em>
+        </h2>
+
+        <p>
+          Llevamos ideas e identidades visuales a camisas y uniformes
+          personalizados mediante sublimación. Una propuesta dirigida
+          también a negocios y equipos que desean proyectar una imagen
+          coherente.
+        </p>
+
+        <a
+          class="catalog-cta-link"
+          href="https://wa.me/50300000000?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20personalizaci%C3%B3n%20textil."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Consultar personalización
+
+          <img src="assets/flechasinfondo.svg" alt="" aria-hidden="true">
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- CIERRE -->
+    <section class="catalog-closing">
+
+      <span class="catalog-eyebrow">
+        Hernández & Romero · Nuestra propuesta
+      </span>
+
+      <h2>
+        Encuentra una forma de expresar
+        <em>quién eres.</em>
+      </h2>
+
+      <p>
+        Cada elección habla de una identidad.
+        Descubre nuestras propuestas y consulta los detalles
+        directamente con nuestro equipo.
+      </p>
+
+      <a
+        class="catalog-cta-link"
+        href="https://wa.me/50300000000?text=Hola%2C%20deseo%20conocer%20la%20propuesta%20de%20Hern%C3%A1ndez%20%26%20Romero."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Contactar con H&R
+
+        <img src="assets/flechasinfondo.svg" alt="" aria-hidden="true">
+      </a>
+
+    </section>
+
+  </main>
+
+  <div data-layout="footer"></div>
+
+  <script src="layouts/layouts.js" defer></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const buttons = document.querySelectorAll(
+        ".catalog-page [data-filter]"
+      );
+
+      const cards = document.querySelectorAll(
+        ".catalog-page .catalog-card"
+      );
+
+      const empty = document.getElementById("catalog-empty");
+
+      if (!buttons.length || !cards.length || !empty) return;
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+          let visible = 0;
+
+          buttons.forEach((item) => {
+            item.setAttribute(
+              "aria-pressed",
+              String(item === button)
+            );
+          });
+
+          cards.forEach((card) => {
+            const show =
+              filter === "all" ||
+              card.dataset.category === filter;
+
+            card.hidden = !show;
+
+            if (show) visible++;
+          });
+
+          empty.hidden = visible > 0;
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

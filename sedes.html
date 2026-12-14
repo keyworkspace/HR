@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sedes y horarios | Hernández & Romero</title>
+  <meta name="description" content="Consulta la ubicación de la sede central de Hernández & Romero, sus horarios de atención y las opciones disponibles para visitarnos.">
+  <meta name="theme-color" content="#f3f0e9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .locations-page {
+      --hr-bg: #f3f0e9;
+      --hr-bg-soft: #e9e5dc;
+      --hr-bg-dark: #22221f;
+      --hr-text: #171715;
+      --hr-text-light: #f3f0e9;
+      --hr-muted: #5a5750;
+      --hr-muted-light: #c2bdb4;
+      --hr-gold: #b5a17d;
+      --hr-gold-light: #c7b18d;
+      --hr-border: rgba(36, 35, 31, 0.14);
+      --serif: "Bodoni Moda", "Times New Roman", serif;
+      --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--hr-bg);
+      color: var(--hr-text);
+      font-family: var(--sans);
+    }
+    .locations-page *, .locations-page *::before, .locations-page *::after { box-sizing: border-box; }
+    .locations-page .locations-container { width: min(90%, 1380px); margin-inline: auto; }
+
+    /* Fallbacks de clases compartidas */
+    .locations-page .eyebrow {
+      display: inline-block;
+      margin: 0 0 18px;
+      color: var(--hr-gold);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .locations-page .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hr-text);
+      color: var(--hr-text);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: border-color 0.25s ease;
+    }
+    .locations-page .text-link:hover { border-color: var(--hr-gold); }
+    .locations-page .text-link__arrow { width: 16px; height: 16px; object-fit: contain; }
+
+    /* INTRO CENTRADA */
+    .locations-page .page-intro {
+      padding: clamp(85px, 10vw, 135px) 0 clamp(60px, 7vw, 90px);
+      text-align: center;
+    }
+    .locations-page .page-title {
+      max-width: 1000px;
+      margin: 0 auto;
+      font-family: var(--serif);
+      font-size: clamp(46px, 7vw, 96px);
+      font-weight: 400;
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .locations-page .page-description {
+      max-width: 650px;
+      margin: 28px auto 0;
+      color: var(--hr-muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* UBICACIÓN */
+    .locations-page .location-section {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: clamp(35px, 6vw, 85px);
+      padding-bottom: clamp(85px, 10vw, 130px);
+    }
+    .locations-page .location-kicker { display: block; margin-bottom: 20px; color: var(--hr-gold); font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+    .locations-page .location-title { margin: 0; color: var(--hr-text); font-family: var(--serif); font-size: clamp(44px, 5.5vw, 70px); font-weight: 400; letter-spacing: -1.8px; line-height: 1.02; }
+    .locations-page .location-description { max-width: 520px; margin: 24px 0 0; color: var(--hr-muted); font-size: 14px; line-height: 1.9; }
+    .locations-page .location-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; margin-top: 38px; padding-top: 30px; border-top: 1px solid var(--hr-border); }
+    .locations-page .location-detail dt { margin-bottom: 8px; color: var(--hr-gold); font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+    .locations-page .location-detail dd { margin: 0; color: var(--hr-text); font-size: 13px; line-height: 1.7; }
+    .locations-page .location-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 32px; }
+
+    /* MAPA */
+    .locations-page .location-map { min-width: 0; width: 100%; }
+    .locations-page .location-map-frame { position: relative; width: 100%; overflow: hidden; aspect-ratio: 5 / 4; background: var(--hr-bg-soft); }
+    .locations-page .location-map iframe { display: block; width: 100%; height: 100%; min-height: 350px; border: 0; }
+    .locations-page .location-map-caption { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 16px; color: var(--hr-muted); font-size: 10px; }
+    .locations-page .location-map-caption span:last-child { text-align: right; }
+
+    /* HORARIOS */
+    .locations-page .hours-section { padding: clamp(70px, 9vw, 115px) 0; background: var(--hr-bg-soft); }
+    .locations-page .hours-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 45px; }
+    .locations-page .hours-title { margin: 0; color: var(--hr-text); font-family: var(--serif); font-size: clamp(43px, 6vw, 72px); font-weight: 400; letter-spacing: -1.8px; line-height: 1; }
+    .locations-page .hours-timezone { margin: 0 0 7px; color: var(--hr-muted); font-size: 11px; line-height: 1.6; }
+    .locations-page .hours-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hr-border); border-bottom: 1px solid var(--hr-border); }
+    .locations-page .hours-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 230px; padding: 30px 26px; }
+    .locations-page .hours-card + .hours-card { border-left: 1px solid var(--hr-border); }
+    .locations-page .hours-card-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 35px; }
+    .locations-page .hours-card-label strong { color: var(--hr-text); font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }
+    .locations-page .hours-card-status { color: var(--hr-gold); font-size: 9px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+    .locations-page .hours-card-time { margin: 0; color: var(--hr-text); font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); font-weight: 400; letter-spacing: -1px; line-height: 1.2; }
+    .locations-page .hours-card-description { margin: 14px 0 0; color: var(--hr-muted); font-size: 12px; line-height: 1.7; }
+
+    .locations-page .hours-information { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px; margin-top: 55px; }
+    .locations-page .hours-information-item { display: flex; align-items: flex-start; gap: 20px; padding-top: 25px; border-top: 1px solid var(--hr-border); }
+    .locations-page .hours-information-number { flex: 0 0 auto; color: var(--hr-gold); font-family: var(--serif); font-size: 27px; line-height: 1; }
+    .locations-page .hours-information-content h3 { margin: 0 0 10px; color: var(--hr-text); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+    .locations-page .hours-information-content p { margin: 0; color: var(--hr-muted); font-size: 13px; line-height: 1.8; }
+    .locations-page .hours-information-content a { color: var(--hr-text); text-decoration: underline; text-decoration-color: var(--hr-gold); text-underline-offset: 4px; }
+
+    /* CIERRE */
+    .locations-page .locations-cta { padding: clamp(75px, 9vw, 115px) 20px; background: var(--hr-bg-dark); color: var(--hr-text-light); text-align: center; }
+    .locations-page .locations-cta .eyebrow { color: var(--hr-gold-light); }
+    .locations-page .locations-cta h2 { max-width: 780px; margin: 0 auto; color: var(--hr-text-light); font-family: var(--serif); font-size: clamp(42px, 6vw, 72px); font-weight: 400; letter-spacing: -1.5px; line-height: 1.05; }
+    .locations-page .locations-cta p { max-width: 550px; margin: 22px auto 0; color: var(--hr-muted-light); font-size: 14px; line-height: 1.8; }
+    .locations-page .locations-cta .text-link { margin-top: 30px; border-color: var(--hr-gold); color: var(--hr-text-light); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .locations-page .location-section { grid-template-columns: 1fr; gap: 45px; }
+      .locations-page .location-map-frame { aspect-ratio: 16 / 10; }
+      .locations-page .hours-card { padding: 25px 18px; }
+    }
+    @media (max-width: 760px) {
+      .locations-page .hours-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 35px; }
+      .locations-page .hours-list { grid-template-columns: 1fr; }
+      .locations-page .hours-card { min-height: auto; padding: 27px 0; }
+      .locations-page .hours-card + .hours-card { border-top: 1px solid var(--hr-border); border-left: 0; }
+      .locations-page .hours-card-label { margin-bottom: 18px; }
+      .locations-page .hours-information { grid-template-columns: 1fr; gap: 25px; margin-top: 35px; }
+    }
+    @media (max-width: 420px) {
+      .locations-page .location-details { grid-template-columns: 1fr; gap: 20px; }
+      .locations-page .location-map-caption { align-items: flex-start; flex-direction: column; }
+      .locations-page .location-map-caption span:last-child { text-align: left; }
+    }
+    @media (max-width: 340px) {
+      .locations-page .location-actions { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "Hernández & Romero",
+    "description": "Marca de moda y personalización textil.",
+    "geo": { "@type": "GeoCoordinates", "latitude": 13.66513189731903, "longitude": -88.20953299819386 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "17:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "08:00", "closes": "16:00" }
+    ]
+  }
+  </script>
+</head>
+
+<body data-page="sedes">
+
+  <div data-layout="header"></div>
+
+  <main class="locations-page">
+
+    <section class="page-intro">
+      <div class="locations-container">
+        <span class="eyebrow">Hernández &amp; Romero · Ubicación</span>
+        <h1 class="page-title">Un espacio para descubrir tu estilo.</h1>
+        <p class="page-description">
+          Conoce nuestra sede central, consulta los horarios de atención
+          y encuentra la información necesaria para visitarnos.
+        </p>
+      </div>
+    </section>
+
+    <section class="locations-container location-section">
+      <div class="location-copy">
+        <span class="location-kicker">Nuestra ubicación</span>
+        <h2 class="location-title">Sede central</h2>
+        <p class="location-description">
+          Nuestra sede central es el punto de atención presencial de
+          Hernández &amp; Romero. Consulta la ubicación en el mapa
+          y revisa nuestros horarios antes de organizar tu visita.
+        </p>
+        <dl class="location-details">
+          <div class="location-detail"><dt>Establecimiento</dt><dd>Hernández &amp; Romero</dd></div>
+          <div class="location-detail"><dt>Atención</dt><dd>Presencial y tienda en línea</dd></div>
+          <div class="location-detail"><dt>Días de atención</dt><dd>Martes a domingo</dd></div>
+          <div class="location-detail"><dt>Horario habitual</dt><dd>Según el día de atención</dd></div>
+        </dl>
+        <div class="location-actions">
+          <a class="text-link" href="https://www.google.com/maps/dir/?api=1&destination=13.66513189731903%2C-88.20953299819386" target="_blank" rel="noopener noreferrer">
+            Cómo llegar
+            <img class="text-link__arrow" src="assets/flechasinfondo.svg" alt="" aria-hidden="true">
+          </a>
+        </div>
+      </div>
+
+      <div class="location-map">
+        <div class="location-map-frame">
+          <iframe
+            src="https://www.google.com/maps?q=13.66513189731903,-88.20953299819386&z=16&output=embed"
+            title="Ubicación de la sede central de Hernández & Romero"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="location-map-caption">
+          <span>Hernández &amp; Romero · Sede central</span>
+          <span>Ubicación en Google Maps</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="hours-section">
+      <div class="locations-container">
+        <div class="hours-heading">
+          <div class="hours-heading-copy">
+            <span class="eyebrow">Planifica tu visita</span>
+            <h2 class="hours-title">Horarios de atención</h2>
+          </div>
+          <p class="hours-timezone">Hora local · El Salvador (UTC−6)</p>
+        </div>
+
+        <div class="hours-list">
+          <article class="hours-card">
+            <div class="hours-card-label">
+              <strong>Martes a viernes</strong>
+              <span class="hours-card-status">Abierto</span>
+            </div>
+            <div>
+              <p class="hours-card-time">7:00 a.m. – 5:00 p.m.</p>
+              <p class="hours-card-description">Atención presencial durante toda la jornada, sin cierre al mediodía.</p>
+            </div>
+          </article>
+
+          <article class="hours-card">
+            <div class="hours-card-label">
+              <strong>Sábados</strong>
+              <span class="hours-card-status">Abierto</span>
+            </div>
+            <div>
+              <p class="hours-card-time">8:00 a.m. – 4:00 p.m.</p>
+              <p class="hours-card-description">Atención presencial durante toda la jornada, sin cierre al mediodía.</p>
+            </div>
+          </article>
+
+          <article class="hours-card">
+            <div class="hours-card-label">
+              <strong>Domingos</strong>
+              <span class="hours-card-status">Abierto</span>
+            </div>
+            <div>
+              <p class="hours-card-time">8:00 a.m. – 4:00 p.m.</p>
+              <p class="hours-card-description">Atención presencial durante toda la jornada, sin cierre al mediodía.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="hours-information">
+          <article class="hours-information-item">
+            <span class="hours-information-number">01</span>
+            <div class="hours-information-content">
+              <h3>Lunes · Atención en línea</h3>
+              <p>
+                La sede física permanece cerrada los lunes.
+                Nuestra tienda en línea continúa disponible.
+                Puedes consultar nuestra <a href="tienda.html">tienda en línea</a>.
+              </p>
+            </div>
+          </article>
+
+          <article class="hours-information-item">
+            <span class="hours-information-number">02</span>
+            <div class="hours-information-content">
+              <h3>Festivos y fechas especiales</h3>
+              <p>
+                Durante días festivos, asuetos u otras fechas especiales,
+                los horarios pueden modificarse. Para confirmar la atención,
+                consulta nuestros medios de contacto o visita la sede central
+                con antelación.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="locations-cta">
+      <span class="eyebrow">Hernández &amp; Romero</span>
+      <h2>Tu estilo merece una nueva perspectiva.</h2>
+      <p>Explora nuestra propuesta y descubre las posibilidades de moda y personalización textil de H&amp;R.</p>
+      <a class="text-link" href="catalogo.html">
+        Explorar catálogo
+        <img class="text-link__arrow" src="assets/flechasinfondo.svg" alt="" aria-hidden="true">
+      </a>
+    </section>
+
+  </main>
+
+  <div data-layout="footer"></div>
+  <script src="layouts/layouts.js" defer></script>
+
+</body>
+</html>
