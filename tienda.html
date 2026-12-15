@@ -65,62 +65,6 @@
 
     .store-embed-page img { display: block; max-width: 100%; }
 
-    /* ---------------- BARRA SUPERIOR ---------------- */
-    .store-embed-page .se-bar {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 13px clamp(18px, 4vw, 40px);
-      border-bottom: 1px solid var(--se-border);
-      background: var(--se-cream);
-    }
-
-    .store-embed-page .se-bar-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--se-ink);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
-
-    .store-embed-page .se-bar-title::before {
-      content: "";
-      flex: 0 0 auto;
-      width: 6px;
-      height: 6px;
-      background: var(--se-gold);
-      transform: rotate(45deg);
-    }
-
-    .store-embed-page .se-bar-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--se-ink);
-      color: var(--se-ink);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 1.6px;
-      text-decoration: none;
-      text-transform: uppercase;
-      white-space: nowrap;
-      transition: border-color 0.25s ease;
-    }
-
-    .store-embed-page .se-bar-link:hover { border-color: var(--se-gold); }
-
-    .store-embed-page .se-bar-link:focus-visible {
-      outline: 2px solid var(--se-gold);
-      outline-offset: 4px;
-    }
-
     /* ---------------- MARCO DEL IFRAME ---------------- */
     .store-embed-page .se-frame-wrap {
       position: relative;
@@ -243,28 +187,6 @@
     /* ---------------- RESPONSIVE ---------------- */
     @media (max-width: 760px) {
       .store-embed-page { --se-header-h: 64px; }
-
-      .store-embed-page .se-bar {
-        padding: 11px 18px;
-        gap: 12px;
-      }
-
-      .store-embed-page .se-bar-title {
-        font-size: 9px;
-        letter-spacing: 1.5px;
-      }
-
-      .store-embed-page .se-bar-link {
-        font-size: 9px;
-        letter-spacing: 1.3px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .store-embed-page .se-bar {
-        flex-wrap: wrap;
-        row-gap: 8px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -285,21 +207,6 @@
 
   <main id="main-content" class="store-embed-page">
 
-    <!-- BARRA SUPERIOR -->
-    <section class="se-bar" aria-label="Información de la tienda en línea">
-      <span class="se-bar-title">Tienda en línea · Hernández &amp; Romero</span>
-
-      <a
-        class="se-bar-link"
-        href="https://hr-store.zohoecommerce.com/collections/all-products"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Abrir en nueva pestaña
-        <span aria-hidden="true">↗</span>
-      </a>
-    </section>
-
     <!-- CONTENEDOR DEL EMBED -->
     <section class="se-frame-wrap">
 
@@ -309,7 +216,7 @@
         <span>Cargando tienda en línea…</span>
       </div>
 
-      <!-- FALLBACK (solo si tarda demasiado) -->
+      <!-- FALLBACK (solo si tarda demasiado o es bloqueada) -->
       <div class="se-fallback" id="store-fallback" aria-live="polite">
         <h2>La tienda está tardando en cargar.</h2>
         <p>
@@ -379,8 +286,7 @@
       });
 
       /* Seguridad extra: pasados 20 s ocultamos el loader aunque
-         el evento load no haya disparado (evita quedar "cargando"
-         indefinidamente en navegadores con bloqueos). */
+         el evento load no haya disparado. */
       window.setTimeout(function () {
         if (loader) loader.classList.add("is-hidden");
       }, 20000);
