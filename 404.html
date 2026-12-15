@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f0e9">
+  <meta name="theme-color" content="#06315d">
 
   <title>Página no encontrada · Hernández & Romero</title>
 
   <meta
     name="description"
-    content="La página que buscas no existe o ya no está disponible. Vuelve al inicio o explora nuestro catálogo de moda en Hernández & Romero."
+    content="La página que buscas no existe o ya no está disponible. Vuelve al inicio o explora nuestra tienda de moda en Hernández & Romero."
   >
 
   <!-- Evita indexación de la página de error -->
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap"
     rel="stylesheet"
   >
 
@@ -27,26 +27,32 @@
 
   <style>
     /* =====================================================
-       H&R · PÁGINA 404
+       H&R · PÁGINA 404 (@univo)
        Estilos exclusivos de esta página.
        Todos los selectores están aislados en .notfound-page.
     ===================================================== */
 
     .notfound-page {
-      --nf-ink: #171715;
-      --nf-dark: #22221f;
-      --nf-cream: #f3f0e9;
-      --nf-soft: #e9e5dc;
-      --nf-muted: #5a5750;
-      --nf-gold: #b5a17d;
-      --nf-border: rgba(36, 35, 31, 0.14);
+      --uv-navy: #06315d;
+      --uv-navy-dark: #042240;
+      --uv-gold: #f6b715;
+      --uv-turquoise: #0d9b9a;
+      --uv-cyan: #00c7c2;
+      --uv-red: #c82333;
+      --nf-ink: #06315d;
+      --nf-dark: #06315d;
+      --nf-cream: #ffffff;
+      --nf-soft: #e6e5e3;
+      --nf-muted: #425466;
+      --nf-gold: #f6b715;
+      --nf-border: rgba(6, 49, 93, 0.14);
 
       width: 100%;
       min-width: 0;
       overflow: hidden;
       background: var(--nf-cream);
       color: var(--nf-ink);
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
     }
 
     .notfound-page *,
@@ -68,11 +74,13 @@
 
     .notfound-page .nf-eyebrow {
       display: inline-block;
-      margin: 0 0 22px;
-      color: var(--nf-gold);
+      margin: 0 0 20px;
+      padding: 4px 10px;
+      background: rgba(13, 155, 154, 0.12);
+      color: var(--uv-turquoise);
       font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2.2px;
+      font-weight: 700;
+      letter-spacing: 2px;
       line-height: 1.5;
       text-transform: uppercase;
     }
@@ -82,6 +90,8 @@
     .notfound-page .nf-hero {
       position: relative;
       padding: clamp(70px, 9vw, 120px) 0 clamp(60px, 8vw, 100px);
+      background: linear-gradient(180deg, #ffffff 0%, #f5f8fb 100%);
+      border-bottom: 4px solid var(--uv-gold);
       text-align: center;
       overflow: hidden;
     }
@@ -92,7 +102,7 @@
       left: 50%;
       width: min(720px, 92vw);
       height: min(720px, 92vw);
-      border: 1px solid rgba(181, 161, 125, 0.16);
+      border: 2px solid rgba(13, 155, 154, 0.15);
       border-radius: 50%;
       content: "";
       transform: translateX(-50%);
@@ -105,7 +115,7 @@
       left: 50%;
       width: min(480px, 70vw);
       height: min(480px, 70vw);
-      border: 1px solid rgba(181, 161, 125, 0.1);
+      border: 2px solid rgba(246, 183, 21, 0.22);
       border-radius: 50%;
       content: "";
       transform: translateX(-50%);
@@ -122,37 +132,39 @@
 
     .notfound-page .nf-code {
       display: block;
-      font-family: "Bodoni Moda", "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(140px, 26vw, 340px);
-      line-height: 0.85;
-      letter-spacing: -0.06em;
-      color: var(--nf-ink);
-      margin-bottom: clamp(18px, 3vw, 30px);
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(110px, 20vw, 240px);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: var(--uv-navy);
+      margin-bottom: clamp(18px, 3vw, 28px);
     }
 
     .notfound-page .nf-code em {
-      font-style: italic;
-      color: var(--nf-gold);
-      font-weight: 400;
+      font-style: normal;
+      color: var(--uv-turquoise);
+      font-weight: 700;
     }
 
     .notfound-page .nf-title {
       max-width: 820px;
       margin: 0 auto;
-      font-family: "Bodoni Moda", "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(30px, 4.4vw, 54px);
-      line-height: 1.1;
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.12;
       letter-spacing: -0.03em;
-      color: var(--nf-ink);
+      color: var(--uv-navy);
       text-wrap: balance;
     }
 
     .notfound-page .nf-title em {
-      font-style: italic;
-      color: var(--nf-gold);
-      font-weight: 400;
+      font-style: normal;
+      color: var(--uv-turquoise);
+      font-weight: 700;
+      border-bottom: 3px solid var(--uv-gold);
+      padding-bottom: 2px;
     }
 
     .notfound-page .nf-description {
@@ -179,44 +191,46 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      min-height: 52px;
+      min-height: 50px;
       padding: 0 26px;
-      border: 1px solid var(--nf-ink);
-      background: var(--nf-ink);
-      color: var(--nf-cream);
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      border: 2px solid var(--uv-navy);
+      background: var(--uv-navy);
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
       transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease;
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
     }
 
     .notfound-page .nf-button:hover {
-      background: transparent;
-      color: var(--nf-ink);
+      background: var(--uv-turquoise);
+      border-color: var(--uv-turquoise);
+      color: #ffffff;
       transform: translateY(-2px);
     }
 
     .notfound-page .nf-button--ghost {
-      background: transparent;
-      color: var(--nf-ink);
-      border-color: rgba(23, 23, 21, 0.35);
+      background: #ffffff;
+      color: var(--uv-navy);
+      border-color: var(--uv-gold);
     }
 
     .notfound-page .nf-button--ghost:hover {
-      background: var(--nf-ink);
-      color: var(--nf-cream);
-      border-color: var(--nf-ink);
+      background: var(--uv-gold);
+      color: var(--uv-navy);
+      border-color: var(--uv-gold);
     }
 
     .notfound-page .nf-button:focus-visible {
-      outline: 2px solid var(--nf-gold);
+      outline: 2px solid var(--uv-cyan);
       outline-offset: 4px;
     }
 
@@ -226,14 +240,15 @@
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       min-height: 480px;
-      background: var(--nf-ink);
-      color: var(--nf-cream);
+      background: var(--uv-navy);
+      color: #ffffff;
     }
 
     .notfound-page .nf-editorial-image {
       min-height: 420px;
       overflow: hidden;
-      background: var(--nf-dark);
+      background: var(--uv-navy-dark);
+      border-right: 4px solid var(--uv-gold);
     }
 
     .notfound-page .nf-editorial-image img {
@@ -241,7 +256,7 @@
       height: 100%;
       object-fit: cover;
       object-position: center 30%;
-      filter: brightness(0.9) saturate(0.95);
+      filter: brightness(0.92) saturate(1.02);
     }
 
     .notfound-page .nf-editorial-copy {
@@ -253,29 +268,30 @@
     }
 
     .notfound-page .nf-editorial-copy .nf-eyebrow {
-      color: var(--nf-gold);
+      background: rgba(0, 199, 194, 0.16);
+      color: var(--uv-cyan);
     }
 
     .notfound-page .nf-editorial-copy h2 {
       margin: 0;
-      font-family: "Bodoni Moda", "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(38px, 5vw, 62px);
-      line-height: 1.06;
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(32px, 4.4vw, 52px);
+      line-height: 1.08;
       letter-spacing: -0.03em;
-      color: var(--nf-cream);
+      color: #ffffff;
     }
 
     .notfound-page .nf-editorial-copy h2 em {
-      font-style: italic;
-      color: var(--nf-gold);
-      font-weight: 400;
+      font-style: normal;
+      color: var(--uv-gold);
+      font-weight: 700;
     }
 
     .notfound-page .nf-editorial-copy p {
       max-width: 440px;
       margin: 22px 0 0;
-      color: #c2bdb4;
+      color: #d7e2ec;
       font-size: 13px;
       line-height: 1.95;
     }
@@ -284,7 +300,8 @@
 
     .notfound-page .nf-links {
       padding: clamp(70px, 9vw, 115px) 0;
-      background: var(--nf-cream);
+      background: var(--nf-soft);
+      border-top: 4px solid var(--uv-turquoise);
     }
 
     .notfound-page .nf-links-heading {
@@ -297,12 +314,12 @@
 
     .notfound-page .nf-links-heading h2 {
       margin: 0;
-      font-family: "Bodoni Moda", "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(34px, 4.6vw, 56px);
-      line-height: 1.05;
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
       letter-spacing: -0.03em;
-      color: var(--nf-ink);
+      color: var(--uv-navy);
     }
 
     .notfound-page .nf-links-heading p {
@@ -316,7 +333,7 @@
     .notfound-page .nf-links-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 1px solid var(--nf-border);
+      gap: 20px;
     }
 
     .notfound-page .nf-link {
@@ -324,72 +341,81 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 30px;
+      gap: 28px;
       min-height: 190px;
-      padding: 28px 24px 26px 0;
-      color: var(--nf-ink);
+      padding: 26px 24px;
+      background: #ffffff;
+      border: 1px solid var(--nf-border);
+      border-top: 4px solid var(--uv-navy);
+      color: var(--uv-navy);
       text-decoration: none;
-      transition: background 0.35s ease;
+      transition: transform 0.25s ease, border-top-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .notfound-page .nf-link + .nf-link {
-      padding-left: 24px;
-      border-left: 1px solid var(--nf-border);
-    }
+    .notfound-page .nf-link:nth-child(2) { border-top-color: var(--uv-turquoise); }
+    .notfound-page .nf-link:nth-child(3) { border-top-color: var(--uv-gold); }
+    .notfound-page .nf-link:nth-child(4) { border-top-color: var(--uv-cyan); }
 
     .notfound-page .nf-link:hover {
-      background: rgba(181, 161, 125, 0.06);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(6, 49, 93, 0.08);
     }
 
     .notfound-page .nf-link-number {
-      color: var(--nf-gold);
-      font-family: "Bodoni Moda", "Times New Roman", serif;
-      font-size: 20px;
-      font-weight: 400;
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      background: var(--uv-navy);
+      color: var(--uv-gold);
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .notfound-page .nf-link-title {
-      font-family: "Bodoni Moda", "Times New Roman", serif;
-      font-size: clamp(22px, 2.2vw, 28px);
-      font-weight: 400;
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(20px, 2vw, 24px);
+      font-weight: 700;
       line-height: 1.2;
-      color: var(--nf-ink);
+      color: var(--uv-navy);
     }
 
     .notfound-page .nf-link-arrow {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--nf-muted);
+      color: var(--uv-turquoise);
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      transition: color 0.3s ease;
+      transition: color 0.25s ease;
     }
 
     .notfound-page .nf-link-arrow::after {
       content: "";
       width: 18px;
-      height: 1px;
-      background: currentColor;
-      transition: width 0.3s ease;
+      height: 2px;
+      background: var(--uv-gold);
+      transition: width 0.25s ease, background 0.25s ease;
     }
 
     .notfound-page .nf-link:hover .nf-link-arrow {
-      color: var(--nf-ink);
+      color: var(--uv-navy);
     }
 
     .notfound-page .nf-link:hover .nf-link-arrow::after {
-      width: 30px;
+      width: 28px;
+      background: var(--uv-turquoise);
     }
 
     /* ============================ CIERRE ============================ */
 
     .notfound-page .nf-cta {
       padding: clamp(75px, 10vw, 130px) 20px;
-      background: var(--nf-dark);
-      color: var(--nf-cream);
+      background: var(--uv-navy);
+      color: #ffffff;
+      border-top: 4px solid var(--uv-gold);
       text-align: center;
     }
 
@@ -399,45 +425,46 @@
     }
 
     .notfound-page .nf-cta .nf-eyebrow {
-      color: var(--nf-gold);
+      background: rgba(0, 199, 194, 0.16);
+      color: var(--uv-cyan);
     }
 
     .notfound-page .nf-cta h2 {
       margin: 0;
-      font-family: "Bodoni Moda", "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(38px, 5.6vw, 68px);
-      line-height: 1.06;
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(32px, 4.8vw, 56px);
+      line-height: 1.08;
       letter-spacing: -0.03em;
-      color: var(--nf-cream);
+      color: #ffffff;
       text-wrap: balance;
     }
 
     .notfound-page .nf-cta h2 em {
-      font-style: italic;
-      color: var(--nf-gold);
-      font-weight: 400;
+      font-style: normal;
+      color: var(--uv-gold);
+      font-weight: 700;
     }
 
     .notfound-page .nf-cta p {
       max-width: 460px;
       margin: 22px auto 0;
-      color: #c2bdb4;
+      color: #d7e2ec;
       font-size: 13px;
       line-height: 1.9;
     }
 
     .notfound-page .nf-cta .nf-button {
       margin-top: 32px;
-      border-color: var(--nf-gold);
-      background: transparent;
-      color: var(--nf-cream);
+      border-color: var(--uv-gold);
+      background: var(--uv-gold);
+      color: var(--uv-navy);
     }
 
     .notfound-page .nf-cta .nf-button:hover {
-      background: var(--nf-gold);
-      color: var(--nf-ink);
-      border-color: var(--nf-gold);
+      background: var(--uv-cyan);
+      color: var(--uv-navy);
+      border-color: var(--uv-cyan);
     }
 
     /* ============================ RESPONSIVE ============================ */
@@ -445,19 +472,6 @@
     @media (max-width: 1000px) {
       .notfound-page .nf-links-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .notfound-page .nf-link + .nf-link {
-        border-left: 1px solid var(--nf-border);
-      }
-
-      .notfound-page .nf-link:nth-child(odd) {
-        padding-left: 0;
-        border-left: 0;
-      }
-
-      .notfound-page .nf-link:nth-child(n + 3) {
-        border-top: 1px solid var(--nf-border);
       }
     }
 
@@ -469,6 +483,8 @@
       .notfound-page .nf-editorial-image {
         min-height: 360px;
         max-height: 480px;
+        border-right: 0;
+        border-bottom: 4px solid var(--uv-gold);
       }
 
       .notfound-page .nf-editorial-copy {
@@ -482,12 +498,11 @@
       }
 
       .notfound-page .nf-code {
-        font-size: clamp(110px, 30vw, 190px);
-        letter-spacing: -0.05em;
+        font-size: clamp(96px, 24vw, 150px);
       }
 
       .notfound-page .nf-title {
-        font-size: clamp(28px, 6vw, 40px);
+        font-size: clamp(26px, 5.5vw, 36px);
       }
 
       .notfound-page .nf-links-heading {
@@ -498,21 +513,17 @@
 
       .notfound-page .nf-link {
         min-height: 150px;
-        padding: 24px 18px 22px 0;
-      }
-
-      .notfound-page .nf-link + .nf-link {
-        padding-left: 18px;
+        padding: 22px 20px;
       }
     }
 
     @media (max-width: 480px) {
       .notfound-page .nf-code {
-        font-size: clamp(96px, 34vw, 150px);
+        font-size: clamp(86px, 26vw, 126px);
       }
 
       .notfound-page .nf-title {
-        font-size: 26px;
+        font-size: 24px;
       }
 
       .notfound-page .nf-description {
@@ -532,18 +543,13 @@
 
       .notfound-page .nf-links-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
       }
 
       .notfound-page .nf-link {
         min-height: 0;
-        padding: 22px 0;
-        gap: 16px;
-      }
-
-      .notfound-page .nf-link + .nf-link {
-        padding-left: 0;
-        border-left: 0;
-        border-top: 1px solid var(--nf-border);
+        padding: 20px;
+        gap: 14px;
       }
 
       .notfound-page .nf-editorial-copy {
@@ -551,7 +557,7 @@
       }
 
       .notfound-page .nf-editorial-copy h2 {
-        font-size: 32px;
+        font-size: 30px;
       }
 
       .notfound-page .nf-editorial-image {
@@ -593,7 +599,7 @@
         </span>
 
         <h1 id="nf-title" class="nf-title">
-          Esta página no está en nuestro <em>catálogo.</em>
+          Esta página no está en nuestra <em>tienda.</em>
         </h1>
 
         <p class="nf-description">
@@ -604,7 +610,7 @@
 
         <div class="nf-actions">
           <a class="nf-button" href="index.html">Volver al inicio</a>
-          <a class="nf-button nf-button--ghost" href="catalogo.html">Explorar catálogo</a>
+          <a class="nf-button nf-button--ghost" href="tienda.html">Ir a tienda</a>
         </div>
 
       </div>
@@ -626,7 +632,7 @@
 
       <div class="nf-editorial-copy">
 
-        <span class="nf-eyebrow">H&R · Sigue explorando</span>
+        <span class="nf-eyebrow">H&amp;R · Sigue explorando</span>
 
         <h2 id="nf-editorial-title">
           Un pequeño desvío,<br>
@@ -666,9 +672,9 @@
             <span class="nf-link-arrow">Ir al inicio</span>
           </a>
 
-          <a class="nf-link" href="catalogo.html">
+          <a class="nf-link" href="tienda.html">
             <span class="nf-link-number">02</span>
-            <span class="nf-link-title">Catálogo</span>
+            <span class="nf-link-title">Tienda</span>
             <span class="nf-link-arrow">Ver propuestas</span>
           </a>
 
@@ -678,10 +684,10 @@
             <span class="nf-link-arrow">Lo nuevo</span>
           </a>
 
-          <a class="nf-link" href="tienda.html">
+          <a class="nf-link" href="sedes.html">
             <span class="nf-link-number">04</span>
-            <span class="nf-link-title">Cómo comprar</span>
-            <span class="nf-link-arrow">Atención directa</span>
+            <span class="nf-link-title">Sedes y horarios</span>
+            <span class="nf-link-arrow">Atención presencial</span>
           </a>
 
         </nav>
