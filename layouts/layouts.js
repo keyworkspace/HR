@@ -4,30 +4,29 @@
      <div data-layout="header"></div>
      <div data-layout="footer"></div>
 
-   Regla de oro: TODOS los href son relativos a la raíz
-   del sitio (donde viven las páginas). NO se antepone
-   ninguna ruta base tipo "/layouts/".
+   Páginas existentes (junio 2025):
+     index.html · novedades.html · tienda.html ·
+     education.html · sedes.html · sobre-nosotros.html · 404.html
+
+   Regla de oro: TODOS los href son relativos a la raíz.
 ========================================================= */
 (function () {
   "use strict";
 
-  /* ─── Página actual (definida en <body data-page="...">) ─── */
   var PAGE = (document.body && document.body.getAttribute("data-page")) || "";
 
-  /* ─── Navegación principal ─── */
+  /* ─── Navegación principal (solo páginas existentes) ─── */
   var NAV = [
-    { href: "index.html",           label: "Inicio",           key: "inicio" },
-    { href: "catalogo.html",        label: "Catálogo",         key: "catalogo" },
-    { href: "novedades.html",       label: "Novedades",        key: "novedades" },
-    { href: "tienda.html",          label: "Tienda",           key: "tienda" },
-    { href: "education.html",       label: "Education",        key: "education" },
-    { href: "sedes.html",           label: "Sedes y horarios", key: "sedes" },
-    { href: "sobre-nosotros.html",  label: "Sobre nosotros",   key: "sobre-nosotros" }
+    { href: "index.html",          label: "Inicio",           key: "inicio" },
+    { href: "novedades.html",      label: "Novedades",        key: "novedades" },
+    { href: "tienda.html",         label: "Tienda",           key: "tienda" },
+    { href: "education.html",      label: "Education",        key: "education" },
+    { href: "sedes.html",          label: "Sedes y horarios", key: "sedes" },
+    { href: "sobre-nosotros.html", label: "Sobre nosotros",   key: "sobre-nosotros" }
   ];
 
-  /* ─── Enlaces del footer ─── */
+  /* ─── Enlaces del footer (solo páginas existentes) ─── */
   var FOOTER_NAV = [
-    { href: "catalogo.html",       label: "Catálogo" },
     { href: "tienda.html",         label: "Tienda" },
     { href: "education.html",      label: "Education" },
     { href: "sedes.html",          label: "Sedes y horarios" },
@@ -35,7 +34,7 @@
     { href: "novedades.html",      label: "Novedades" }
   ];
 
-  /* ─── Construcción del HEADER ─── */
+  /* ─── HEADER ─── */
   function buildHeader() {
     var links = NAV.map(function (item) {
       var current = item.key === PAGE ? ' aria-current="page"' : "";
@@ -60,7 +59,7 @@
     );
   }
 
-  /* ─── Construcción del FOOTER ─── */
+  /* ─── FOOTER ─── */
   function buildFooter() {
     var year = new Date().getFullYear();
 
@@ -97,7 +96,7 @@
     );
   }
 
-  /* ─── Inserción en el DOM ─── */
+  /* ─── Inyección en el DOM ─── */
   function inject() {
     document.querySelectorAll('[data-layout="header"]').forEach(function (slot) {
       slot.innerHTML = buildHeader();
@@ -107,7 +106,6 @@
       slot.innerHTML = buildFooter();
     });
 
-    /* Toggle móvil del menú */
     var toggle = document.querySelector(".site-menu-toggle");
     var nav = document.getElementById("site-nav");
     if (toggle && nav) {
