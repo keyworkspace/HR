@@ -1,19 +1,18 @@
 /* =====================================================
-   UNIVO
    SISTEMA VISUAL GLOBAL
-   Versión consolidada y optimizada
+   Versión consolidada y depurada
 
    Plus Jakarta Sans (700) → Display y encabezados
    Plus Jakarta Sans (400) → UI, navegación, contenido y metadatos
 
-   Identidad:
-   Institucional · Limpia · Moderna · Alto contraste
-
-   Criterio técnico:
-   - Estilos globales controlados.
-   - Componentes compartidos preservados.
-   - Correcciones específicas de sedes aisladas.
-   - Responsive sin alterar otras páginas.
+   Páginas activas:
+   - index.html
+   - tienda.html
+   - education.html
+   - novedades.html
+   - sedes.html
+   - sobre-nosotros.html
+   - 404.html
 ===================================================== */
 
 
@@ -221,7 +220,7 @@ p {
   width: 100%;
 
   background: rgba(255, 255, 255, 0.97);
-  border-bottom: 1px solid rgba(6, 49, 93, 0.12);
+  border-bottom: 2px solid var(--turquoise);
 
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -389,6 +388,7 @@ p {
   padding: 0 22px;
 
   border: 1px solid var(--navy);
+  background: var(--gold);
 
   color: var(--navy);
   font-size: 11px;
@@ -455,14 +455,31 @@ p {
 
 .site-footer {
   position: relative;
+  overflow: hidden;
 
   padding: 85px max(5%, calc((100% - 1380px) / 2)) 25px;
 
   background: var(--navy);
   color: var(--white);
+  border-top: 4px solid var(--gold);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 199, 194, 0.24);
+  right: -120px;
+  top: -120px;
+  pointer-events: none;
 }
 
 .site-footer__main {
+  position: relative;
+  z-index: 1;
+
   display: grid;
 
   grid-template-columns: 1.55fr 1fr 1.25fr 1fr;
@@ -579,6 +596,9 @@ p {
 }
 
 .site-footer__bottom {
+  position: relative;
+  z-index: 1;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -625,6 +645,7 @@ main {
 
 section {
   position: relative;
+  overflow: hidden;
 }
 
 .page-intro {
@@ -634,14 +655,28 @@ section {
   text-align: center;
 }
 
+.page-intro::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 120px;
+  border-top: 4px solid var(--cyan);
+  border-radius: 140px 140px 0 0;
+  right: -40px;
+  bottom: 18px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
 .eyebrow {
   display: inline-block;
 
   margin-bottom: 22px;
-  padding: 4px 10px;
+  padding: 5px 12px;
 
-  background: rgba(13, 155, 154, 0.12);
-  color: var(--uv-accent);
+  background: var(--navy);
+  color: var(--cyan);
+  border-left: 3px solid var(--gold);
   font-family: var(--sans);
 
   font-size: 11px;
@@ -686,8 +721,10 @@ section {
 }
 
 .section-heading {
+  position: relative;
   margin: 0 0 25px;
 
+  color: var(--navy);
   font-family: var(--display);
 
   font-size: clamp(32px, 4.2vw, 52px);
@@ -697,6 +734,16 @@ section {
   line-height: 1.1;
 
   overflow-wrap: anywhere;
+}
+
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan), var(--gold));
 }
 
 
@@ -734,7 +781,7 @@ section {
 }
 
 .text-link:hover {
-  border-color: var(--uv-accent);
+  border-color: var(--uv-cyan);
   color: var(--uv-accent);
 }
 
@@ -751,8 +798,8 @@ section {
 
   padding: 0 26px;
 
-  background: var(--uv-bg-dark);
-  color: var(--white);
+  background: var(--uv-gold);
+  color: var(--uv-bg-dark);
 
   font-family: var(--sans);
 
@@ -772,8 +819,8 @@ section {
 }
 
 .whatsapp-link:hover {
-  background: var(--uv-gold);
-  color: var(--uv-bg-dark);
+  background: var(--uv-bg-dark);
+  color: var(--white);
 
   transform: translateY(-2px);
 }
@@ -788,6 +835,19 @@ section {
 
   background: var(--uv-bg-dark);
   color: var(--uv-text-light);
+  border-top: 3px solid var(--uv-cyan);
+}
+
+.dark-section::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 160px;
+  border-top: 4px solid rgba(0, 199, 194, 0.35);
+  border-radius: 180px 180px 0 0;
+  left: -60px;
+  bottom: 20px;
+  pointer-events: none;
 }
 
 .dark-section .section-heading {
@@ -808,170 +868,14 @@ section {
 }
 
 .dark-section .eyebrow {
-  background: rgba(0, 199, 194, 0.15);
+  background: rgba(0, 199, 194, 0.16);
   color: var(--uv-cyan);
+  border-left-color: var(--uv-gold);
 }
 
 
 /* =====================================================
-   13. CATÁLOGO
-===================================================== */
-
-.catalog-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-
-  min-width: 0;
-  gap: 25px;
-
-  padding: 20px 0;
-
-  border-top: 1px solid var(--uv-border);
-  border-bottom: 1px solid var(--uv-border);
-
-  color: var(--uv-muted);
-  font-family: var(--sans);
-
-  font-size: 12px;
-  letter-spacing: 0.2px;
-}
-
-.catalog-filters {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-
-  min-width: 0;
-  gap: 9px;
-}
-
-.catalog-filters button {
-  min-height: 39px;
-
-  padding: 0 18px;
-
-  border: 1px solid var(--uv-border);
-  background: transparent;
-
-  color: var(--uv-text);
-  font-family: var(--sans);
-
-  font-size: 11px;
-  font-weight: 700;
-
-  letter-spacing: 0.5px;
-
-  cursor: pointer;
-
-  transition:
-    background var(--uv-transition),
-    color var(--uv-transition),
-    border-color var(--uv-transition);
-}
-
-.catalog-filters button:hover,
-.catalog-filters button[aria-pressed="true"] {
-  border-color: var(--uv-text);
-  background: var(--uv-text);
-  color: var(--white);
-}
-
-.product-grid {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  min-width: 0;
-  gap: 48px 25px;
-
-  padding: 45px 0 100px;
-}
-
-.product-card {
-  display: block;
-
-  min-width: 0;
-
-  color: inherit;
-  text-decoration: none;
-
-  cursor: pointer;
-}
-
-.product-card[hidden] {
-  display: none !important;
-}
-
-.product-image {
-  position: relative;
-
-  width: 100%;
-  overflow: hidden;
-
-  aspect-ratio: 3 / 4;
-
-  background: var(--uv-bg-soft);
-}
-
-.product-image img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-
-  transition:
-    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.product-card:hover .product-image img {
-  transform: scale(1.055);
-}
-
-.product-info {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-
-  min-width: 0;
-  gap: 12px;
-
-  padding-top: 17px;
-}
-
-.product-info > * {
-  min-width: 0;
-}
-
-.product-info h3 {
-  margin: 0;
-
-  color: var(--uv-text);
-  font-family: var(--display);
-
-  font-size: 21px;
-  font-weight: 700;
-
-  line-height: 1.2;
-
-  overflow-wrap: anywhere;
-}
-
-.product-info p {
-  margin: 8px 0 0;
-
-  color: var(--uv-muted);
-  font-family: var(--sans);
-
-  font-size: 12px;
-  letter-spacing: 0.1px;
-  line-height: 1.5;
-}
-
-
-/* =====================================================
-   14. TIENDA
+   13. TIENDA
 ===================================================== */
 
 .store-panel {
@@ -984,7 +888,8 @@ section {
 
   margin: 0 auto 100px;
 
-  background: var(--uv-bg-soft);
+  background: var(--uv-bg-dark);
+  color: var(--uv-text-light);
   border-top: 4px solid var(--uv-gold);
 }
 
@@ -1001,6 +906,7 @@ section {
 .store-panel__content h2 {
   margin: 0;
 
+  color: var(--uv-text-light);
   font-family: var(--display);
 
   font-size: clamp(36px, 4.4vw, 56px);
@@ -1016,13 +922,14 @@ section {
 
   margin-top: 25px;
 
-  color: var(--uv-muted);
+  color: var(--uv-muted-light);
 
   font-size: 15px;
   line-height: 1.85;
 }
 
 .store-panel__content small {
+  color: var(--uv-cyan);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -1033,8 +940,8 @@ section {
 
   background:
     linear-gradient(
-      rgba(6, 49, 93, 0.04),
-      rgba(6, 49, 93, 0.14)
+      rgba(6, 49, 93, 0.08),
+      rgba(6, 49, 93, 0.22)
     ),
     url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85")
     center / cover no-repeat;
@@ -1042,7 +949,7 @@ section {
 
 
 /* =====================================================
-   15. VALORES Y FILOSOFÍA
+   14. VALORES Y FILOSOFÍA
 ===================================================== */
 
 .values-grid {
@@ -1061,13 +968,17 @@ section {
 
   padding: 27px 0;
 
-  border-top: 2px solid var(--uv-gold);
+  border-top: 3px solid var(--uv-gold);
+}
+
+.value-card:nth-child(2) {
+  border-top-color: var(--uv-cyan);
 }
 
 .value-card h3 {
   margin: 0 0 14px;
 
-  color: inherit;
+  color: var(--uv-gold);
   font-family: var(--display);
 
   font-size: 26px;
@@ -1087,7 +998,7 @@ section {
 
 
 /* =====================================================
-   16. SOBRE NOSOTROS
+   15. SOBRE NOSOTROS
 ===================================================== */
 
 .story-grid {
@@ -1116,6 +1027,7 @@ section {
   object-fit: cover;
 
   background: var(--uv-bg-soft);
+  border-left: 4px solid var(--uv-accent);
 }
 
 .story-copy {
@@ -1137,7 +1049,7 @@ section {
 
 
 /* =====================================================
-   17. NOVEDADES
+   16. NOVEDADES
 ===================================================== */
 
 .news-grid {
@@ -1165,6 +1077,7 @@ section {
   object-fit: cover;
 
   background: var(--uv-bg-soft);
+  border-bottom: 3px solid var(--uv-gold);
 
   transition: filter var(--uv-transition);
 }
@@ -1177,10 +1090,10 @@ section {
   display: inline-block;
 
   margin-top: 20px;
-  padding: 3px 8px;
+  padding: 4px 10px;
 
-  background: rgba(13, 155, 154, 0.12);
-  color: var(--uv-accent);
+  background: var(--uv-bg-dark);
+  color: var(--uv-cyan);
   font-family: var(--sans);
 
   font-size: 11px;
@@ -1193,6 +1106,7 @@ section {
 .news-card h2 {
   margin: 12px 0;
 
+  color: var(--uv-text);
   font-family: var(--display);
 
   font-size: clamp(24px, 2.6vw, 32px);
@@ -1212,7 +1126,7 @@ section {
 
 
 /* =====================================================
-   18. SEDES Y ESTADOS VACÍOS
+   17. SEDES Y ESTADOS VACÍOS (404 / SEDES)
 ===================================================== */
 
 .location-placeholder,
@@ -1226,7 +1140,8 @@ section {
   border: 1px solid var(--uv-border);
   border-top: 4px solid var(--uv-accent);
 
-  background: rgba(230, 229, 227, 0.35);
+  background: var(--uv-bg-dark);
+  color: var(--uv-text-light);
 
   text-align: center;
 }
@@ -1235,6 +1150,7 @@ section {
 .empty-state h2 {
   margin: 0 auto 18px;
 
+  color: var(--uv-gold);
   font-family: var(--display);
 
   font-size: clamp(28px, 4vw, 44px);
@@ -1251,7 +1167,7 @@ section {
 
   margin: 0 auto 25px;
 
-  color: var(--uv-muted);
+  color: var(--uv-muted-light);
 
   font-size: 15px;
   line-height: 1.85;
@@ -1259,56 +1175,7 @@ section {
 
 
 /* =====================================================
-   19. LEGAL
-===================================================== */
-
-.legal-content {
-  width: min(90%, 850px);
-
-  margin: 0 auto;
-
-  padding-bottom: 110px;
-}
-
-.legal-content section {
-  padding: 35px 0;
-
-  border-bottom: 1px solid var(--uv-border);
-
-  scroll-margin-top: 120px;
-}
-
-.legal-content h2 {
-  margin: 0 0 17px;
-
-  font-family: var(--display);
-
-  font-size: 28px;
-  font-weight: 700;
-
-  overflow-wrap: anywhere;
-}
-
-.legal-content p,
-.legal-content li {
-  margin-bottom: 14px;
-
-  color: var(--uv-muted);
-
-  font-size: 15px;
-  line-height: 1.85;
-
-  overflow-wrap: anywhere;
-}
-
-.legal-content strong {
-  color: var(--uv-text);
-  font-weight: 700;
-}
-
-
-/* =====================================================
-   20. RESPONSIVE — TABLET (≤900px)
+   18. RESPONSIVE — TABLET (≤900px)
 ===================================================== */
 
 @media (max-width: 900px) {
@@ -1408,10 +1275,6 @@ section {
     grid-column: 1 / -1;
   }
 
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .story-grid {
     gap: 40px;
   }
@@ -1423,7 +1286,7 @@ section {
 
 
 /* =====================================================
-   21. RESPONSIVE — MOBILE (≤600px)
+   19. RESPONSIVE — MOBILE (≤600px)
 ===================================================== */
 
 @media (max-width: 600px) {
@@ -1477,41 +1340,6 @@ section {
     line-height: 1.8;
   }
 
-  .catalog-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 17px;
-  }
-
-  .catalog-filters {
-    width: 100%;
-    gap: 7px;
-  }
-
-  .catalog-filters button {
-    flex: 1 1 auto;
-
-    padding-inline: 10px;
-
-    font-size: 10px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 30px 13px;
-
-    padding: 30px 0 70px;
-  }
-
-  .product-info h3 {
-    font-size: 18px;
-  }
-
-  .product-info p {
-    font-size: 11px;
-  }
-
   .store-panel {
     grid-template-columns: minmax(0, 1fr);
     margin-bottom: 70px;
@@ -1556,14 +1384,6 @@ section {
   .empty-state {
     margin-bottom: 70px;
     padding: 55px 20px;
-  }
-
-  .legal-content {
-    padding-bottom: 70px;
-  }
-
-  .legal-content h2 {
-    font-size: 26px;
   }
 
   .dark-section {
@@ -1611,7 +1431,7 @@ section {
 
 
 /* =====================================================
-   22. RESPONSIVE — TELÉFONOS PEQUEÑOS (≤370px)
+   20. RESPONSIVE — TELÉFONOS PEQUEÑOS (≤370px)
 ===================================================== */
 
 @media (max-width: 370px) {
@@ -1625,19 +1445,6 @@ section {
     letter-spacing: 1px;
   }
 
-  .product-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .product-image {
-    aspect-ratio: 4 / 5;
-  }
-
-  .catalog-filters button {
-    padding-inline: 7px;
-    font-size: 9px;
-  }
-
   .site-footer__main {
     gap: 35px 15px;
   }
@@ -1645,7 +1452,7 @@ section {
 
 
 /* =====================================================
-   23. ACCESIBILIDAD — MOVIMIENTO REDUCIDO
+   21. ACCESIBILIDAD — MOVIMIENTO REDUCIDO
 ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1664,7 +1471,7 @@ section {
 
 
 /* =====================================================
-   24. FLECHAS SVG — SISTEMA GLOBAL
+   22. FLECHAS SVG — SISTEMA GLOBAL
    Recurso: assets/flechasinfondo.svg
 ===================================================== */
 
@@ -1687,14 +1494,10 @@ section {
     filter var(--uv-transition);
 }
 
-/* Flecha de navegación */
-
 .brand-arrow {
   width: 9px;
   height: 9px;
 }
-
-/* Tienda */
 
 .nav-store .brand-arrow {
   filter: none;
@@ -1707,8 +1510,6 @@ section {
   transform: translate(3px, -2px);
 }
 
-/* Enlaces normales */
-
 .text-link__arrow {
   filter: none;
 }
@@ -1718,21 +1519,17 @@ section {
   transform: translate(3px, -2px);
 }
 
-/* Fondos oscuros */
-
 .dark-section .text-link__arrow {
   filter: brightness(0) invert(1);
 }
 
-/* Botones oscuros */
-
 .whatsapp-link .text-link__arrow {
-  filter: brightness(0) invert(1);
+  filter: none;
 }
 
 .whatsapp-link:hover .text-link__arrow,
 .whatsapp-link:focus-visible .text-link__arrow {
-  filter: none;
+  filter: brightness(0) invert(1);
   transform: translate(3px, -2px);
 }
 
@@ -1762,21 +1559,8 @@ section {
 
 
 /* =====================================================
-   25. SEDES — CORRECCIONES AISLADAS
-   IMPORTANTE:
-   Todas las reglas de esta sección se limitan a
-   .locations-page para no afectar otras páginas.
-
-   No se modifican los estilos globales de:
-   - Catálogo
-   - Tienda
-   - Nosotros
-   - Novedades
-   - Footer
-   - Header
+   23. SEDES — CORRECCIONES AISLADAS (.locations-page)
 ===================================================== */
-
-/* Contenedores */
 
 .locations-page,
 .locations-page *,
@@ -1805,8 +1589,6 @@ section {
   min-width: 0;
 }
 
-/* Protección de textos */
-
 .locations-page .location-title,
 .locations-page .location-description,
 .locations-page .location-detail dd,
@@ -1821,11 +1603,24 @@ section {
   word-break: normal;
 }
 
-/* Presentación de sede */
-
 .locations-page .location-section {
+  position: relative;
   width: 100%;
   max-width: 100%;
+  border-top: 3px solid var(--turquoise);
+}
+
+.locations-page .location-section::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 130px;
+  border-top: 4px solid var(--cyan);
+  border-radius: 160px 160px 0 0;
+  right: -50px;
+  top: 24px;
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 .locations-page .location-details {
@@ -1852,6 +1647,7 @@ section {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  border-left: 3px solid var(--gold);
 }
 
 .locations-page .location-map iframe {
@@ -1861,8 +1657,6 @@ section {
   max-width: 100%;
   min-width: 0;
 }
-
-/* Pie del mapa */
 
 .locations-page .location-map-caption {
   display: flex;
@@ -1879,8 +1673,6 @@ section {
 
   overflow-wrap: anywhere;
 }
-
-/* Encabezado de horarios */
 
 .locations-page .hours-heading {
   display: flex;
@@ -1899,11 +1691,11 @@ section {
 
 .locations-page .hours-timezone {
   max-width: 100%;
+  color: var(--turquoise);
+  font-weight: 700;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-
-/* Tarjetas de horarios */
 
 .locations-page .hours-list {
   display: grid;
@@ -1919,33 +1711,10 @@ section {
   min-width: 0;
   max-width: 100%;
 
+  border-top: 3px solid var(--gold);
   overflow-wrap: anywhere;
 }
 
-.locations-page .hours-card-label {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-
-  min-width: 0;
-  gap: 8px;
-}
-
-.locations-page .hours-card-label strong,
-.locations-page .hours-card-status {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.locations-page .hours-card-time,
-.locations-page .hours-card-closed .hours-card-time {
-  max-width: 100%;
-
-  font-size: clamp(25px, 2.5vw, 38px);
-  font-weight: 700;
-  letter-spacing: -1px;
-  line-height: 1.2;
-
-  white-space: normal;
-  overflow-wrap: anywhere;
+.locations-page .hours-card:nth-child(2) {
+  border-top-color: var(--cyan);
 }
