@@ -1,5 +1,5 @@
 /* =====================================================
-   H&R · SISTEMA DE LAYOUTS
+   UNIVO · SISTEMA DE LAYOUTS
    Inyecta header/footer compartidos y su CSS.
    Logo: assets/logo.mp4 (único logo, sin texto).
    Header y footer en blanco puro (#ffffff).
@@ -8,13 +8,12 @@
 (function () {
   'use strict';
 
-  var BRAND    = 'Hernández & Romero';
+  var BRAND    = 'UNIVO';
   var WHATSAPP = 'https://wa.me/50300000000';
 
-  /* Header: sin "Legal" */
+  /* Header: sin "Legal" ni "Catálogo" */
   var NAV_HEADER = [
     { page: 'inicio',         href: 'index.html',          label: 'Inicio'    },
-    { page: 'catalogo',       href: 'catalogo.html',       label: 'Catálogo'  },
     { page: 'novedades',      href: 'novedades.html',      label: 'Novedades' },
     { page: 'sedes',          href: 'sedes.html',          label: 'Sedes'     },
     { page: 'sobre-nosotros', href: 'sobre-nosotros.html', label: 'Nosotros'  },
@@ -113,14 +112,14 @@
         '</div>' +
         '<div class="site-footer__bottom">' +
           '<span>© ' + year + ' ' + esc(BRAND) + '</span>' +
-          '<span>Hecho en El Salvador</span>' +
+          '<span>El Salvador</span>' +
         '</div>' +
       '</footer>';
   }
 
   /* ---------------- CSS inyectado ---------------- */
   function injectCSS() {
-    if (document.getElementById('hr-layouts-css')) return;
+    if (document.getElementById('uv-layouts-css')) return;
 
     var css = `
       /* ============ HEADER (blanco puro) ============ */
@@ -128,9 +127,9 @@
         position: relative;
         z-index: 50;
         background: #ffffff;
-        border-bottom: 1px solid rgba(36, 35, 31, 0.08);
-        font-family: "Inter", sans-serif;
-        color: #171715;
+        border-bottom: 2px solid #06315d;
+        font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+        color: #06315d;
       }
       .site-header__inner {
         display: flex;
@@ -163,23 +162,26 @@
       .site-nav__link {
         position: relative;
         padding: 6px 0;
-        color: #171715;
+        color: #06315d;
         font-size: 11px;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: 1.2px;
         text-decoration: none;
         text-transform: uppercase;
-        opacity: 0.7;
-        transition: opacity 0.25s;
+        opacity: 0.78;
+        transition: opacity 0.25s, color 0.25s;
       }
       .site-nav__link:hover,
-      .site-nav__link.is-active { opacity: 1; }
+      .site-nav__link.is-active {
+        opacity: 1;
+        color: #06315d;
+      }
       .site-nav__link.is-active::after {
         content: "";
         position: absolute;
         left: 0; right: 0; bottom: -2px;
-        height: 1px;
-        background: #b5a17d;
+        height: 2.5px;
+        background: #f6b715;
       }
       .site-header__actions {
         display: flex;
@@ -190,19 +192,20 @@
         display: none;
         align-items: center;
         padding: 12px 22px;
-        border: 1px solid #171715;
-        background: #171715;
-        color: #f3f0e9;
+        border: 2px solid #06315d;
+        background: #06315d;
+        color: #ffffff;
         font-size: 10px;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: 1.4px;
         text-decoration: none;
         text-transform: uppercase;
         transition: 0.25s;
       }
       .site-header__cta:hover {
-        background: transparent;
-        color: #171715;
+        background: #f6b715;
+        border-color: #f6b715;
+        color: #06315d;
       }
       .site-header__toggle {
         display: inline-flex;
@@ -212,56 +215,56 @@
         width: 42px;
         height: 42px;
         padding: 0 10px;
-        border: 1px solid rgba(36, 35, 31, 0.14);
+        border: 1px solid rgba(6, 49, 93, 0.22);
         background: transparent;
         cursor: pointer;
       }
       .site-header__toggle span {
         display: block;
-        height: 1.5px;
-        background: #171715;
+        height: 2px;
+        background: #06315d;
         transition: 0.3s;
       }
       .site-header__toggle[aria-expanded="true"] span:nth-child(1) {
-        transform: translateY(3.75px) rotate(45deg);
+        transform: translateY(4px) rotate(45deg);
       }
       .site-header__toggle[aria-expanded="true"] span:nth-child(2) {
-        transform: translateY(-3.75px) rotate(-45deg);
+        transform: translateY(-4px) rotate(-45deg);
       }
       .site-mobile-nav {
         display: flex;
         flex-direction: column;
         padding: 16px 4%;
-        border-top: 1px solid rgba(36, 35, 31, 0.08);
+        border-top: 1px solid rgba(6, 49, 93, 0.12);
         background: #ffffff;
       }
       .site-mobile-nav[hidden] { display: none; }
       .site-mobile-nav .site-nav__link {
         padding: 14px 0;
-        border-bottom: 1px solid rgba(36, 35, 31, 0.08);
+        border-bottom: 1px solid rgba(6, 49, 93, 0.1);
         opacity: 1;
       }
-      .site-mobile-nav .site-nav__link.is-active { color: #b5a17d; }
+      .site-mobile-nav .site-nav__link.is-active { color: #0d9b9a; }
       .site-mobile-nav .site-nav__link.is-active::after { display: none; }
       .site-mobile-nav__cta {
         margin-top: 16px;
         padding: 14px 18px;
-        background: #171715;
-        color: #f3f0e9;
+        background: #06315d;
+        color: #ffffff;
         font-size: 10px;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: 1.4px;
         text-align: center;
         text-decoration: none;
         text-transform: uppercase;
       }
 
-      /* ============ FOOTER (blanco puro / texto negro) ============ */
+      /* ============ FOOTER (blanco puro / azul marino y turquesa) ============ */
       .site-footer {
         background-color: #ffffff !important;
-        color: #000000 !important;
-        border-top: 1px solid #e5e5e5;
-        font-family: "Inter", sans-serif;
+        color: #06315d !important;
+        border-top: 3px solid #f6b715;
+        font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
       }
       .site-footer,
       .site-footer *,
@@ -269,13 +272,12 @@
       .site-footer h2,
       .site-footer span,
       .site-footer a {
-        color: #000000 !important;
+        color: #06315d !important;
       }
       .site-footer a {
         text-decoration: none;
-        text-decoration-color: #000000;
       }
-      .site-footer a:hover { color: #555555 !important; }
+      .site-footer a:hover { color: #0d9b9a !important; }
       .site-footer__inner {
         display: grid;
         grid-template-columns: 1fr;
@@ -307,9 +309,12 @@
         gap: 30px;
       }
       .site-footer__col h2 {
+        display: inline-block;
         margin: 0 0 16px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid #00c7c2;
         font-size: 10px;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: 2px;
         text-transform: uppercase;
       }
@@ -321,7 +326,7 @@
         padding: 0;
         list-style: none;
       }
-      .site-footer__col a { font-size: 12px; }
+      .site-footer__col a { font-size: 12px; font-weight: 500; }
       .site-footer__bottom {
         display: flex;
         flex-wrap: wrap;
@@ -330,8 +335,9 @@
         width: min(92%, 1440px);
         margin-inline: auto;
         padding: 22px 0 28px;
-        border-top: 1px solid #e5e5e5;
+        border-top: 1px solid rgba(6, 49, 93, 0.14);
         font-size: 11px;
+        font-weight: 600;
       }
 
       @media (min-width: 640px) {
@@ -350,7 +356,7 @@
     `;
 
     var style = document.createElement('style');
-    style.id = 'hr-layouts-css';
+    style.id = 'uv-layouts-css';
     style.textContent = css;
     document.head.appendChild(style);
   }
