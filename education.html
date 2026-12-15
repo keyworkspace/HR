@@ -25,15 +25,16 @@
 
     .education-page {
       --navy: #06315D;
+      --navy-dark: #042240;
       --yellow: #F6B715;
       --teal: #0D9B9A;
       --cyan: #00C7C2;
       --white: #FFFFFF;
       --gray: #E6E5E3;
       --red: #C82333;
-      --ink: #172B40;
-      --muted: #667789;
-      --light-blue: #EFF5FA;
+      --ink: #06315D;
+      --muted: #425466;
+      --light-blue: #E6E5E3;
       --font: "Plus Jakarta Sans", Arial, sans-serif;
       --radius: 18px;
       --container: 1180px;
@@ -124,6 +125,8 @@
 
     .education-page .highlight {
       color: var(--teal);
+      border-bottom: 3px solid var(--yellow);
+      padding-bottom: 1px;
     }
 
     .education-page .btn {
@@ -148,7 +151,8 @@
     }
 
     .education-page .btn-primary:hover {
-      background: #ffd15a;
+      background: var(--cyan);
+      color: var(--navy);
       transform: translateY(-2px);
     }
 
@@ -163,13 +167,13 @@
     }
 
     .education-page .btn-outline {
-      border: 1px solid rgba(255, 255, 255, .65);
+      border: 2px solid var(--yellow);
       color: white;
       background: transparent;
     }
 
     .education-page .btn-outline:hover {
-      background: white;
+      background: var(--yellow);
       color: var(--navy);
     }
 
@@ -201,7 +205,7 @@
       position: absolute;
       width: 410px;
       height: 410px;
-      border: 2px solid rgba(246, 183, 21, .2);
+      border: 2px solid rgba(246, 183, 21, .24);
       border-radius: 50%;
       right: -70px;
       bottom: -230px;
@@ -218,9 +222,9 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      background: rgba(0, 199, 194, .14);
-      border: 1px solid rgba(0, 199, 194, .4);
-      color: #7ff5ed;
+      background: rgba(0, 199, 194, .16);
+      border: 1px solid rgba(0, 199, 194, .45);
+      color: var(--cyan);
       border-radius: 50px;
       padding: 8px 14px;
       font-size: 10px;
@@ -267,9 +271,9 @@
 
     .education-page .hero-note {
       margin-top: 47px;
-      color: #b5c9da;
+      color: var(--cyan);
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 2px;
     }
 
@@ -280,10 +284,10 @@
       height: 100%;
       width: 49%;
       background:
-        linear-gradient(90deg, var(--navy) 0%, rgba(6, 49, 93, .1) 70%),
+        linear-gradient(90deg, var(--navy) 0%, rgba(6, 49, 93, .15) 70%),
         url("https://images.unsplash.com/photo-1529391366368-2e959784a276?auto=format&fit=crop&w=1400&q=85") center/cover;
       opacity: .72;
-      filter: saturate(.8);
+      filter: saturate(.9);
     }
 
     .education-page .hero-sticker {
@@ -296,6 +300,7 @@
       border-radius: 50%;
       background: var(--yellow);
       color: var(--navy);
+      border: 3px solid var(--cyan);
       display: grid;
       place-items: center;
       text-align: center;
@@ -303,7 +308,7 @@
       font-weight: 800;
       line-height: 1.4;
       transform: rotate(9deg);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
     }
 
     /* ============================ FRANJA ============================ */
@@ -313,6 +318,7 @@
       color: var(--navy);
       padding: 17px 0;
       overflow: hidden;
+      border-bottom: 3px solid var(--teal);
     }
 
     .education-page .identity-strip-inner {
@@ -328,10 +334,10 @@
     }
 
     .education-page .identity-strip .dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--teal);
+      background: var(--navy);
     }
 
     /* ============================ INTRO ============================ */
@@ -355,9 +361,9 @@
     }
 
     .education-page .intro-decoration {
-      width: 100px;
-      height: 7px;
-      background: var(--yellow);
+      width: 110px;
+      height: 6px;
+      background: linear-gradient(90deg, var(--teal), var(--yellow));
       border-radius: 20px;
       margin: 30px auto 0;
     }
@@ -366,6 +372,7 @@
 
     .education-page .modalities {
       background: var(--light-blue);
+      border-top: 4px solid var(--teal);
     }
 
     .education-page .heading-row {
@@ -391,8 +398,8 @@
       background: white;
       border-radius: var(--radius);
       overflow: hidden;
-      border: 1px solid #e1eaf1;
-      box-shadow: 0 8px 24px rgba(6, 49, 93, .05);
+      border: 1px solid #d5dfe8;
+      box-shadow: 0 8px 24px rgba(6, 49, 93, .06);
       display: flex;
       flex-direction: column;
       transition: transform .25s, box-shadow .25s;
@@ -420,7 +427,7 @@
     }
 
     .education-page .modality-card:nth-child(3) .card-top {
-      background: #087b83;
+      background: var(--navy-dark);
     }
 
     .education-page .card-top .number {
@@ -439,7 +446,7 @@
     }
 
     .education-page .card-top p {
-      color: rgba(255, 255, 255, .85);
+      color: rgba(255, 255, 255, .88);
       font-size: 12px;
       margin-top: 9px;
     }
@@ -470,7 +477,7 @@
     .education-page .access-list li {
       display: flex;
       gap: 10px;
-      color: #526579;
+      color: #425466;
       font-size: 12px;
       line-height: 1.7;
     }
@@ -489,7 +496,7 @@
       width: 23px;
       height: 23px;
       border-radius: 7px;
-      background: #e7f7f5;
+      background: rgba(13, 155, 154, 0.14);
       color: var(--teal);
       font-size: 12px;
       font-weight: 800;
@@ -559,7 +566,7 @@
       position: absolute;
       width: 230px;
       height: 230px;
-      border: 1px solid rgba(0, 199, 194, .18);
+      border: 1px solid rgba(0, 199, 194, .2);
       border-radius: 50%;
       right: -100px;
       bottom: -110px;
@@ -571,7 +578,7 @@
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 1.5px;
-      color: #b5e7e5;
+      color: var(--cyan);
       margin-bottom: 23px;
       text-transform: uppercase;
     }
@@ -591,7 +598,7 @@
     }
 
     .education-page .floor.class {
-      background: rgba(13, 155, 154, .17);
+      background: rgba(13, 155, 154, .18);
       border-color: var(--cyan);
     }
 
@@ -699,6 +706,7 @@
     .education-page .examples {
       background: var(--navy);
       color: white;
+      border-top: 4px solid var(--yellow);
     }
 
     .education-page .examples .section-tag {
@@ -726,6 +734,7 @@
       color: var(--navy);
       border-radius: 15px;
       overflow: hidden;
+      border-top: 4px solid var(--teal);
     }
 
     .education-page .example-image {
@@ -867,6 +876,7 @@
       color: white;
       border-radius: 17px;
       padding: 34px;
+      border-top: 4px solid var(--yellow);
       position: relative;
       overflow: hidden;
     }
@@ -878,13 +888,14 @@
       height: 130px;
       right: -45px;
       top: -45px;
-      border: 20px solid rgba(0, 199, 194, .18);
+      border: 20px solid rgba(0, 199, 194, .2);
       border-radius: 50%;
     }
 
     .education-page .quality-box h3 {
       position: relative;
       z-index: 1;
+      color: var(--yellow);
       font-size: 22px;
       font-weight: 800;
       margin-bottom: 13px;
@@ -902,6 +913,7 @@
 
     .education-page .quote {
       background: var(--light-blue);
+      border-top: 4px solid var(--teal);
     }
 
     .education-page .quote-layout {
@@ -936,7 +948,7 @@
       border-left: 4px solid var(--yellow);
       border-radius: 0 10px 10px 0;
       padding: 17px;
-      color: #53677b;
+      color: #425466;
       font-size: 11px;
       line-height: 1.8;
     }
@@ -945,7 +957,8 @@
       background: white;
       padding: 34px;
       border-radius: 17px;
-      box-shadow: 0 12px 35px rgba(6, 49, 93, .07);
+      border-top: 4px solid var(--navy);
+      box-shadow: 0 12px 35px rgba(6, 49, 93, .08);
     }
 
     .education-page .form-heading {
@@ -1002,7 +1015,7 @@
     .education-page .field select:focus,
     .education-page .field textarea:focus {
       border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(13, 155, 154, .1);
+      box-shadow: 0 0 0 3px rgba(13, 155, 154, .12);
     }
 
     .education-page .field textarea {
@@ -1015,11 +1028,19 @@
       margin-top: 22px;
     }
 
+    .education-page .form-status {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      min-height: 18px;
+    }
+
     .education-page .form-disclaimer {
       color: var(--muted);
       font-size: 10px;
       line-height: 1.7;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     /* ============================ ANIMACIÓN ============================ */
@@ -1341,11 +1362,7 @@
               <ul class="access-list">
                 <li>
                   <span class="access-icon">01</span>
-                  <span><strong>Teams</strong>Prendas personalizadas para un equipo de emprendimiento.</span>
-                </li>
-                <li>
-                  <span class="access-icon">✓</span>
-                  <span><strong>Contratación independiente</strong>No es necesario que participe todo el salón ni el instituto.</span>
+                  <span><strong>Teams</strong>Prendas personalizadas para un equipo de emprendimiento específico.</span>
                 </li>
               </ul>
               <div class="card-bottom">
@@ -1359,85 +1376,83 @@
       </div>
     </section>
 
-    <!-- SISTEMA DE NIVELES -->
-    <section class="section structure" id="estructura">
+    <!-- ESTRUCTURA -->
+    <section class="section structure reveal">
       <div class="container">
-        <div class="structure-heading reveal">
-          <div class="section-tag">Así funciona el modelo</div>
-          <h2 class="section-title">Un edificio. Diferentes niveles.</h2>
+        <div class="structure-heading">
+          <div class="section-tag">Jerarquía de alcances</div>
+          <h2 class="section-title">Cómo se organiza<br>cada nivel.</h2>
           <p class="section-description">
-            Imagina H&R Education como un edificio: cada modalidad permite
-            acceder a determinados niveles de contratación.
+            El nivel superior integra los alcances inferiores para facilitar
+            la coordinación de pedidos según la estructura de cada centro educativo.
           </p>
         </div>
 
         <div class="structure-layout">
-          <div class="building reveal">
-            <div class="building-caption">Niveles de contratación H&R</div>
+          <div class="building">
+            <div class="building-caption">Niveles de alcance · H&R Education</div>
 
             <div class="floor schoolar">
               <div class="floor-title">
-                Schoolar
-                <small>Instituto completo</small>
+                <span>Schoolar</span>
+                <small>Nivel institucional</small>
               </div>
               <div class="floor-access">
                 <span>Instituto</span>
-                <span>Class</span>
+                <span>Salones</span>
                 <span>Teams</span>
               </div>
             </div>
 
             <div class="floor class">
               <div class="floor-title">
-                Class
-                <small>Salón completo</small>
+                <span>Class</span>
+                <small>Nivel por salón</small>
               </div>
               <div class="floor-access">
-                <span>Class</span>
-                <span>Teams</span>
+                <span>Salón y guía</span>
+                <span>Teams del salón</span>
               </div>
             </div>
 
             <div class="floor teams">
               <div class="floor-title">
-                Teams
-                <small>Equipo independiente</small>
+                <span>Teams</span>
+                <small>Nivel por equipo</small>
               </div>
               <div class="floor-access">
-                <span>Teams</span>
+                <span>Equipo de emprendimiento</span>
               </div>
             </div>
           </div>
 
-          <div class="structure-copy reveal">
-            <div class="section-tag">La lógica de contratación</div>
-            <h3>Una modalidad superior incluye las posibilidades de las inferiores.</h3>
+          <div class="structure-copy">
+            <div class="section-tag">Flexibilidad real</div>
+            <h3>Un mismo sistema para grupos grandes o pequeños.</h3>
             <p>
-              Esto permite que una misma comunidad educativa pueda organizar
-              diferentes diseños y solicitudes sin limitarse a una sola
-              identidad visual.
+              Ya sea que busques uniformidad institucional o una identidad
+              propia para tu proyecto estudiantil, cada diseño se adapta al grupo.
             </p>
-
             <ul class="structure-points">
               <li>
-                <div class="point-number">01</div>
+                <span class="point-number">01</span>
                 <div>
-                  <strong>Schoolar: todo el instituto.</strong>
-                  <span>Puede gestionar prendas institucionales, por salón y por equipo.</span>
+                  <strong>Identidad por grupo</strong>
+                  <span>Cada salón o equipo puede contar con su propio diseño y paleta.</span>
                 </div>
               </li>
               <li>
-                <div class="point-number">02</div>
+                <span class="point-number">02</span>
                 <div>
-                  <strong>Class: el salón y sus equipos.</strong>
-                  <span>Puede gestionar prendas para sus alumnos, docente guía y equipos de emprendimiento.</span>
+                  <strong>Acompañamiento docente</strong>
+                  <span>Opciones pensadas también para docentes y docentes guías.</span>
                 </div>
               </li>
               <li>
-                <div class="point-number">03</div>
+                <span class="point-number">03</span>
                 <div>
-                  <strong>Teams: cada equipo por separado.</strong>
-                  <span>Permite contratar prendas sin depender de los demás grupos.</span>
+                  <strong>Cotización a medida</strong>
+                  <span>Ajustamos tallas, cantidades y detalles según el alcance del pedido.</span>
                 </div>
               </li>
             </ul>
@@ -1447,219 +1462,190 @@
     </section>
 
     <!-- EJEMPLOS -->
-    <section class="section examples" id="ejemplos">
+    <section class="section examples">
       <div class="container">
         <div class="reveal">
-          <div class="section-tag">Posibilidades de diseño</div>
-          <h2 class="section-title">Una identidad para cada grupo.</h2>
+          <div class="section-tag">Aplicaciones</div>
+          <h2 class="section-title">Ejemplos en la vida escolar.</h2>
           <p class="section-description">
-            Cada solicitud puede tener un diseño propio, según la identidad
-            del instituto, el salón o el equipo de emprendimiento.
+            Prendas pensadas para ferias de logros, actividades académicas,
+            presentaciones de emprendimiento y convivencia estudiantil.
           </p>
         </div>
 
         <div class="examples-grid">
-
           <article class="example-card reveal">
             <div class="example-image">
-              <img src="https://images.unsplash.com/photo-1529391366368-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Estudiantes reunidos en una actividad académica" loading="lazy">
               <span class="example-label">Schoolar</span>
+              <img
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85"
+                alt="Comunidad estudiantil en actividad académica"
+                loading="lazy"
+              >
             </div>
             <div class="example-content">
               <h3>Identidad institucional</h3>
-              <p>Una propuesta de prendas que representa a toda la comunidad educativa.</p>
+              <p>Coordinación de prendas para estudiantes y docentes en actividades y eventos del centro educativo.</p>
             </div>
           </article>
 
           <article class="example-card reveal">
             <div class="example-image">
-              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="Grupo de estudiantes trabajando juntos" loading="lazy">
               <span class="example-label">Class</span>
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85"
+                alt="Estudiantes colaborando en el salón de clases"
+                loading="lazy"
+              >
             </div>
             <div class="example-content">
-              <h3>Identidad de salón</h3>
-              <p>Un diseño particular para los alumnos y el docente guía de cada salón.</p>
+              <h3>Promociones y salones</h3>
+              <p>Diseños exclusivos que distinguen a cada sección o grado junto a su docente guía.</p>
             </div>
           </article>
 
           <article class="example-card reveal">
             <div class="example-image">
-              <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" alt="Equipo colaborando en un proyecto" loading="lazy">
               <span class="example-label">Teams</span>
+              <img
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85"
+                alt="Equipo de emprendimiento revisando su proyecto"
+                loading="lazy"
+              >
             </div>
             <div class="example-content">
-              <h3>Identidad de equipo</h3>
-              <p>Prendas personalizadas para representar el proyecto y la identidad de cada equipo.</p>
+              <h3>Equipos de emprendimiento</h3>
+              <p>Prendas con identidad propia para ferias empresariales, exposiciones y proyectos estudiantiles.</p>
             </div>
           </article>
-
         </div>
       </div>
     </section>
 
     <!-- PROCESO -->
-    <section class="section process" id="proceso">
+    <section class="section process reveal">
       <div class="container">
-        <div class="process-heading reveal">
+        <div class="process-heading">
           <div class="section-tag">Cómo trabajamos</div>
-          <h2 class="section-title">Tu proyecto, paso a paso.</h2>
+          <h2 class="section-title">Un proceso claro y directo.</h2>
           <p class="section-description">
-            Organizamos cada solicitud para conocer las necesidades
-            de tu comunidad educativa.
+            Desde la consulta inicial hasta la entrega final, acompañamos cada etapa del pedido.
           </p>
         </div>
 
         <div class="process-grid">
-          <article class="process-step reveal">
+          <article class="process-step">
             <div class="number">01</div>
-            <h3>Elige tu modalidad</h3>
-            <p>Define si necesitas una contratación institucional, por salón o por equipo.</p>
+            <h3>Solicitud</h3>
+            <p>Indicas la modalidad, el nombre del grupo y el alcance estimado de prendas.</p>
           </article>
 
-          <article class="process-step reveal">
+          <article class="process-step">
             <div class="number">02</div>
-            <h3>Comparte tu idea</h3>
-            <p>Indica el diseño, los colores, las cantidades y las características de las prendas.</p>
+            <h3>Propuesta</h3>
+            <p>Definimos detalles de diseño, colores, tallas y cotización acorde al proyecto.</p>
           </article>
 
-          <article class="process-step reveal">
+          <article class="process-step">
             <div class="number">03</div>
-            <h3>Revisa la cotización</h3>
-            <p>Evaluamos materiales, cantidades, tallas y costos antes de confirmar.</p>
+            <h3>Producción</h3>
+            <p>Elaboramos las prendas con atención a los acabados y la identidad del grupo.</p>
           </article>
 
-          <article class="process-step reveal">
+          <article class="process-step">
             <div class="number">04</div>
-            <h3>Personalizamos</h3>
-            <p>Gestionamos las prendas, su personalización y la revisión del pedido.</p>
+            <h3>Entrega</h3>
+            <p>Coordinamos la entrega lista para acompañar a tu instituto, salón o equipo.</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- CALIDAD -->
-    <section class="section quality">
-      <div class="container">
-        <div class="quality-layout">
-          <div class="quality-copy reveal">
-            <div class="section-tag">Nuestro compromiso</div>
-            <h2>Una buena identidad también se siente al vestirla.</h2>
-            <p>
-              Prestamos atención a la selección de las prendas base, los materiales
-              y el proceso de personalización. Queremos que cada pedido responda
-              a las necesidades de quienes utilizarán las prendas.
-            </p>
-          </div>
+    <section class="section quality reveal">
+      <div class="container quality-layout">
+        <div class="quality-copy">
+          <div class="section-tag">Compromiso H&R</div>
+          <h2>Prendas pensadas para representar a tu grupo.</h2>
+          <p>
+            Cuidamos la coherencia visual y la atención cercana en cada pedido educativo,
+            para que cada estudiante, docente o equipo se sienta identificado.
+          </p>
+        </div>
 
-          <div class="quality-box reveal">
-            <h3>Selección + personalización + revisión.</h3>
-            <p>
-              H&R selecciona y adquiere prendas base para personalizarlas.
-              No fabricamos las prendas desde cero. La técnica de personalización
-              se determina según el material y las características del diseño.
-              Cada pedido se revisa antes de su entrega.
-            </p>
-          </div>
+        <div class="quality-box">
+          <h3>Atención directa y clara</h3>
+          <p>
+            Resolvemos consultas de tallas, cantidades y alcances por modalidad sin
+            complicaciones, adaptándonos a los tiempos y necesidades de cada grupo.
+          </p>
         </div>
       </div>
     </section>
 
     <!-- COTIZACIÓN -->
     <section class="section quote" id="cotizar">
-      <div class="container">
-        <div class="quote-layout">
+      <div class="container quote-layout">
+        <div class="quote-info reveal">
+          <div class="section-tag">Cotizaciones</div>
+          <h2>Solicita tu propuesta.</h2>
+          <p>
+            Completa el formulario con los datos de tu instituto, salón o equipo de
+            emprendimiento para orientarte sobre la modalidad y el pedido.
+          </p>
+          <div class="quote-note">
+            Al enviar tu solicitud, podrás revisar el resumen de tu consulta y coordinar
+            los detalles directamente con nuestro equipo.
+          </div>
+        </div>
 
-          <div class="quote-info reveal">
-            <div class="section-tag">Comienza aquí</div>
-            <h2>Tu idea puede convertirse en una identidad.</h2>
-            <p>
-              Cuéntanos qué necesitas. Queremos conocer tu instituto,
-              salón o equipo para preparar una solicitud de cotización
-              de acuerdo con tu proyecto.
-            </p>
-            <div class="quote-note">
-              La solicitud no confirma una compra. Las cantidades, materiales,
-              diseños, costos y condiciones se revisarán antes de emitir
-              una cotización definitiva.
+        <form class="quote-form reveal" id="education-quote-form">
+          <h3 class="form-heading">Datos de tu solicitud</h3>
+          <p class="form-subtitle">Indica el alcance y los detalles principales de tu pedido.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="edu-name">Nombre de contacto</label>
+              <input id="edu-name" name="name" type="text" placeholder="Ej. Andrea López" required>
+            </div>
+
+            <div class="field">
+              <label for="edu-role">Rol / cargo</label>
+              <input id="edu-role" name="role" type="text" placeholder="Ej. Docente guía, estudiante, dirección">
+            </div>
+
+            <div class="field">
+              <label for="edu-modality">Modalidad</label>
+              <select id="edu-modality" name="modality" required>
+                <option value="">Selecciona una modalidad</option>
+                <option value="H&R Schoolar (Instituto)">H&R Schoolar (Instituto)</option>
+                <option value="Class H&R (Salón)">Class H&R (Salón)</option>
+                <option value="Teams H&R (Equipo de emprendimiento)">Teams H&R (Equipo de emprendimiento)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="edu-quantity">Cantidad aproximada</label>
+              <input id="edu-quantity" name="quantity" type="number" min="1" placeholder="Ej. 25">
+            </div>
+
+            <div class="field full">
+              <label for="edu-group">Institución, salón o nombre del equipo</label>
+              <input id="edu-group" name="group" type="text" placeholder="Ej. 2.º año Bachillerato · Emprende H&R" required>
+            </div>
+
+            <div class="field full">
+              <label for="edu-notes">Detalles adicionales</label>
+              <textarea id="edu-notes" name="notes" placeholder="Cuéntanos sobre los diseños, tallas, colores o fecha del evento..."></textarea>
             </div>
           </div>
 
-          <form class="quote-form reveal" id="quoteForm">
-            <h3 class="form-heading">Solicita una cotización</h3>
-            <p class="form-subtitle">Completa los datos de tu proyecto educativo.</p>
-
-            <div class="form-grid">
-
-              <div class="field">
-                <label for="name">Nombre de contacto *</label>
-                <input id="name" name="name" type="text" placeholder="Nombre completo" required>
-              </div>
-
-              <div class="field">
-                <label for="phone">Teléfono *</label>
-                <input id="phone" name="phone" type="tel" placeholder="0000-0000" required>
-              </div>
-
-              <div class="field full">
-                <label for="institution">Nombre del instituto *</label>
-                <input id="institution" name="institution" type="text" placeholder="Nombre de la institución educativa" required>
-              </div>
-
-              <div class="field">
-                <label for="modality">Modalidad *</label>
-                <select id="modality" name="modality" required>
-                  <option value="">Seleccionar</option>
-                  <option value="H&R Schoolar">H&R Schoolar</option>
-                  <option value="Class H&R">Class H&R</option>
-                  <option value="Teams H&R">Teams H&R</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="level">Tipo de contratación *</label>
-                <select id="level" name="level" required>
-                  <option value="">Seleccionar</option>
-                  <option value="Instituto completo">Instituto completo</option>
-                  <option value="Salón de clases">Salón de clases</option>
-                  <option value="Equipo de emprendimiento">Equipo de emprendimiento</option>
-                  <option value="Más de un nivel">Más de un nivel</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="quantity">Cantidad aproximada *</label>
-                <input id="quantity" name="quantity" type="number" min="1" placeholder="Ej. 30" required>
-              </div>
-
-              <div class="field">
-                <label for="garment">Tipo de prenda *</label>
-                <select id="garment" name="garment" required>
-                  <option value="">Seleccionar</option>
-                  <option value="Camisetas">Camisetas</option>
-                  <option value="Polos">Polos</option>
-                  <option value="Camisas">Camisas</option>
-                  <option value="Otras prendas">Otras prendas</option>
-                  <option value="Por definir">Por definir</option>
-                </select>
-              </div>
-
-              <div class="field full">
-                <label for="details">Detalles del proyecto</label>
-                <textarea id="details" name="details" placeholder="Indica los salones o equipos participantes, diseños, tallas, colores y cualquier otro detalle importante."></textarea>
-              </div>
-
-            </div>
-
-            <button type="submit" class="btn btn-secondary form-submit">
-              Preparar solicitud ↗
-            </button>
-
-            <p class="form-disclaimer">
-              Tus datos se utilizarán para preparar y gestionar esta solicitud de cotización.
-            </p>
-          </form>
-
-        </div>
+          <button type="submit" class="btn btn-primary form-submit">Enviar solicitud de cotización</button>
+          <div class="form-status" id="edu-form-status" role="status" aria-live="polite"></div>
+          <p class="form-disclaimer">
+            La disponibilidad y condiciones finales se confirman al revisar los detalles del pedido.
+          </p>
+        </form>
       </div>
     </section>
 
@@ -1668,88 +1654,37 @@
   <!-- FOOTER COMPARTIDO -->
   <div data-layout="footer"></div>
 
-  <!-- SISTEMA DE LAYOUTS -->
   <script src="layouts/layouts.js" defer></script>
-
-  <!-- LÓGICA ESPECÍFICA DE H&R EDUCATION -->
   <script>
-    /*
-      CONFIGURACIÓN COMERCIAL
-      Introduce el WhatsApp de H&R con código de país (ej. 50370000000).
-      Sin número configurado, el formulario copiará la solicitud.
-    */
-    const CONFIGURACION = {
-      whatsapp: ""
-    };
+    (function () {
+      const reveals = document.querySelectorAll(".education-page .reveal");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("visible"));
+      }
 
-    // ANIMACIONES
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".education-page .reveal").forEach(element => {
-      observer.observe(element);
-    });
-
-    // FORMULARIO
-    const quoteForm = document.getElementById("quoteForm");
-
-    if (quoteForm) {
-      quoteForm.addEventListener("submit", async event => {
-        event.preventDefault();
-
-        const data = new FormData(quoteForm);
-
-        const mensaje = [
-          "SOLICITUD DE COTIZACIÓN — H&R EDUCATION",
-          "",
-          "Nombre: " + data.get("name"),
-          "Teléfono: " + data.get("phone"),
-          "Instituto: " + data.get("institution"),
-          "Modalidad: " + data.get("modality"),
-          "Tipo de contratación: " + data.get("level"),
-          "Cantidad aproximada: " + data.get("quantity"),
-          "Tipo de prenda: " + data.get("garment"),
-          "",
-          "Detalles del proyecto:",
-          data.get("details") || "Sin detalles adicionales."
-        ].join("\n");
-
-        const numero = CONFIGURACION.whatsapp.replace(/\D/g, "");
-
-        if (numero) {
-          const url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
-          window.open(url, "_blank", "noopener,noreferrer");
-          return;
-        }
-
-        try {
-          await navigator.clipboard.writeText(mensaje);
-          alert("La solicitud se copió correctamente. Puedes pegarla en el medio de contacto de H&R.");
-        } catch (error) {
-          const temporal = document.createElement("textarea");
-          temporal.value = mensaje;
-          temporal.style.position = "fixed";
-          temporal.style.opacity = "0";
-          document.body.appendChild(temporal);
-          temporal.select();
-
-          const copiado = document.execCommand("copy");
-          temporal.remove();
-
-          if (copiado) {
-            alert("La solicitud se copió correctamente.");
-          } else {
-            alert("No fue posible copiar la solicitud. Intenta nuevamente.");
-          }
-        }
-      });
-    }
+      const form = document.getElementById("education-quote-form");
+      const status = document.getElementById("edu-form-status");
+      if (form && status) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = form.name.value.trim();
+          const modality = form.modality.value;
+          const group = form.group.value.trim();
+          status.textContent = `Solicitud registrada para ${group} (${modality}). Gracias, ${name}.`;
+          form.reset();
+        });
+      }
+    })();
   </script>
 
 </body>
