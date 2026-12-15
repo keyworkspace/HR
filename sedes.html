@@ -3,563 +3,607 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sedes y horarios | Hernández & Romero</title>
-  <meta name="description" content="Consulta la ubicación de la sede central de Hernández & Romero, sus horarios de atención y las opciones disponibles para visitarnos.">
-  <meta name="theme-color" content="#06315d">
+  <meta name="theme-color" content="#06315D">
+  <meta name="description" content="Sedes y canales de atención de H&R: Sede Central todos los días de 8:00 a. m. a 4:00 p. m. y tienda en línea 24/7.">
+  <title>Sedes y Horarios | H&R</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+
   <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
     .locations-page {
-      --uv-navy: #06315d;
-      --uv-navy-dark: #042240;
-      --uv-gold: #f6b715;
-      --uv-turquoise: #0d9b9a;
-      --uv-cyan: #00c7c2;
-      --uv-bg: #ffffff;
-      --uv-bg-soft: #e6e5e3;
-      --uv-text: #06315d;
-      --uv-text-light: #ffffff;
-      --uv-muted: #425466;
-      --uv-muted-light: #d7e2ec;
-      --uv-border: rgba(6, 49, 93, 0.14);
-      --display: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-      --sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      --navy: #06315D;
+      --navy-dark: #042240;
+      --yellow: #F6B715;
+      --teal: #0D9B9A;
+      --cyan: #00C7C2;
+      --white: #FFFFFF;
+      --gray: #E6E5E3;
+      --red: #C82333;
+      --ink: #06315D;
+      --muted: #425466;
+      --surface: #E6E5E3;
+      --font: "Plus Jakarta Sans", Arial, sans-serif;
+      --radius: 18px;
+      --container: 1180px;
+
+      box-sizing: border-box;
       width: 100%;
       min-width: 0;
-      overflow: hidden;
-      background: var(--uv-bg);
-      color: var(--uv-text);
-      font-family: var(--sans);
+      overflow-x: hidden;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.7;
     }
-    .locations-page *, .locations-page *::before, .locations-page *::after { box-sizing: border-box; }
-    .locations-page .locations-container { width: min(90%, 1380px); margin-inline: auto; }
 
-    /* Fallbacks de clases compartidas */
-    .locations-page .eyebrow {
-      display: inline-block;
-      margin: 0 0 18px;
-      padding: 4px 10px;
-      background: rgba(13, 155, 154, 0.12);
-      color: var(--uv-turquoise);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    .locations-page *,
+    .locations-page *::before,
+    .locations-page *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .locations-page .text-link {
+
+    .locations-page a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .locations-page button {
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .locations-page img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .locations-page .container {
+      width: min(var(--container), calc(100% - 44px));
+      margin: auto;
+    }
+
+    .locations-page .section {
+      padding: 96px 0;
+    }
+
+    .locations-page .section-tag {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--uv-gold);
-      color: var(--uv-text);
+      gap: 9px;
+      color: var(--teal);
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      transition: border-color 0.25s ease, color 0.25s ease;
-    }
-    .locations-page .text-link:hover {
-      border-color: var(--uv-turquoise);
-      color: var(--uv-turquoise);
-    }
-    .locations-page .text-link__arrow { width: 16px; height: 16px; object-fit: contain; }
-
-    /* INTRO CENTRADA */
-    .locations-page .page-intro {
-      padding: clamp(85px, 10vw, 135px) 0 clamp(60px, 7vw, 90px);
-      text-align: center;
-    }
-    .locations-page .page-title {
-      max-width: 1000px;
-      margin: 0 auto;
-      color: var(--uv-navy);
-      font-family: var(--display);
-      font-size: clamp(38px, 5.6vw, 76px);
-      font-weight: 700;
-      letter-spacing: -1.8px;
-      line-height: 1.04;
-    }
-    .locations-page .page-title em {
-      color: var(--uv-turquoise);
-      font-style: normal;
-      border-bottom: 4px solid var(--uv-gold);
-      padding-bottom: 2px;
-    }
-    .locations-page .page-description {
-      max-width: 650px;
-      margin: 28px auto 0;
-      color: var(--uv-muted);
-      font-size: 14px;
-      line-height: 1.9;
+      margin-bottom: 16px;
     }
 
-    /* UBICACIÓN */
-    .locations-page .location-section {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    .locations-page .section-tag::before {
+      content: "";
+      width: 23px;
+      height: 3px;
+      border-radius: 10px;
+      background: var(--yellow);
+    }
+
+    .locations-page .section-title {
+      color: var(--navy);
+      font-size: clamp(34px, 4.8vw, 54px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -2px;
+    }
+
+    .locations-page .section-description {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+      margin-top: 16px;
+    }
+
+    .locations-page .highlight {
+      color: var(--teal);
+      border-bottom: 3px solid var(--yellow);
+      padding-bottom: 1px;
+    }
+
+    .locations-page .btn {
+      min-height: 49px;
+      display: inline-flex;
       align-items: center;
-      gap: clamp(35px, 6vw, 85px);
-      padding-bottom: clamp(85px, 10vw, 130px);
+      justify-content: center;
+      gap: 8px;
+      padding: 0 22px;
+      border-radius: 9px;
+      border: 0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      cursor: pointer;
+      transition: .25s ease;
     }
-    .locations-page .location-kicker {
-      display: inline-block;
-      margin-bottom: 18px;
-      padding: 4px 10px;
-      background: rgba(246, 183, 21, 0.2);
-      color: var(--uv-navy);
+
+    .locations-page .btn-primary {
+      background: var(--yellow);
+      color: var(--navy);
+    }
+
+    .locations-page .btn-primary:hover {
+      background: var(--cyan);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .locations-page .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--yellow);
+    }
+
+    .locations-page .btn-outline:hover {
+      background: var(--yellow);
+      color: var(--navy);
+    }
+
+    .locations-page .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .locations-page .btn-navy:hover {
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    /* ============================ PORTADA ============================ */
+
+    .locations-page .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      color: var(--white);
+      padding: 112px 0 92px;
+    }
+
+    .locations-page .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border: 2px solid rgba(0, 199, 194, .25);
+      border-radius: 50%;
+      right: -150px;
+      top: -170px;
+    }
+
+    .locations-page .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 2px solid rgba(246, 183, 21, .22);
+      border-radius: 50%;
+      right: -60px;
+      bottom: -180px;
+    }
+
+    .locations-page .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .locations-page .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(0, 199, 194, .15);
+      border: 1px solid rgba(0, 199, 194, .45);
+      color: var(--cyan);
+      padding: 7px 14px;
+      border-radius: 50px;
       font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
+      margin-bottom: 24px;
     }
-    .locations-page .location-title {
-      margin: 0;
-      color: var(--uv-navy);
-      font-family: var(--display);
-      font-size: clamp(36px, 4.6vw, 58px);
-      font-weight: 700;
-      letter-spacing: -1.4px;
-      line-height: 1.05;
+
+    .locations-page .hero-pill span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--yellow);
     }
-    .locations-page .location-description {
-      max-width: 520px;
-      margin: 22px 0 0;
-      color: var(--uv-muted);
-      font-size: 14px;
-      line-height: 1.9;
+
+    .locations-page .hero h1 {
+      font-size: clamp(44px, 6.5vw, 74px);
+      line-height: 1.04;
+      letter-spacing: -3px;
+      font-weight: 800;
+      margin-bottom: 22px;
     }
-    .locations-page .location-details {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px 20px;
-      margin-top: 34px;
-      padding-top: 28px;
-      border-top: 2px solid var(--uv-gold);
+
+    .locations-page .hero h1 em {
+      font-style: normal;
+      color: var(--yellow);
     }
-    .locations-page .location-detail dt {
-      margin-bottom: 6px;
-      color: var(--uv-turquoise);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+
+    .locations-page .hero p {
+      color: #d7e4ef;
+      font-size: 15px;
+      line-height: 1.85;
+      max-width: 560px;
+      margin-bottom: 30px;
     }
-    .locations-page .location-detail dd {
-      margin: 0;
-      color: var(--uv-navy);
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.7;
-    }
-    .locations-page .location-actions {
+
+    .locations-page .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 20px;
-      margin-top: 32px;
+      gap: 12px;
     }
 
-    /* MAPA */
-    .locations-page .location-map { min-width: 0; width: 100%; }
-    .locations-page .location-map-frame {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      aspect-ratio: 5 / 4;
-      background: var(--uv-bg-soft);
-      border-top: 4px solid var(--uv-navy);
-      border-bottom: 4px solid var(--uv-gold);
-      box-shadow: 0 15px 40px rgba(6, 49, 93, 0.08);
-    }
-    .locations-page .location-map iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 350px;
-      border: 0;
-    }
-    .locations-page .location-map-caption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      padding-top: 14px;
-      color: var(--uv-muted);
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .locations-page .location-map-caption span:last-child {
-      color: var(--uv-turquoise);
-      text-align: right;
+    /* ============================ FRANJA DE HORARIOS ============================ */
+
+    .locations-page .schedule-strip {
+      background: var(--yellow);
+      color: var(--navy);
+      padding: 16px 0;
+      border-bottom: 3px solid var(--teal);
     }
 
-    /* HORARIOS */
-    .locations-page .hours-section {
-      padding: clamp(70px, 9vw, 115px) 0;
-      background: var(--uv-bg-soft);
-      border-top: 4px solid var(--uv-turquoise);
-    }
-    .locations-page .hours-heading {
+    .locations-page .schedule-strip-inner {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 25px;
-      margin-bottom: 45px;
-    }
-    .locations-page .hours-title {
-      margin: 0;
-      color: var(--uv-navy);
-      font-family: var(--display);
-      font-size: clamp(34px, 4.8vw, 58px);
-      font-weight: 700;
-      letter-spacing: -1.4px;
-      line-height: 1.05;
-    }
-    .locations-page .hours-timezone {
-      margin: 0 0 7px;
-      padding: 6px 12px;
-      background: #ffffff;
-      border-left: 3px solid var(--uv-gold);
-      color: var(--uv-navy);
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
       font-size: 11px;
-      font-weight: 600;
-      line-height: 1.6;
+      font-weight: 800;
+      letter-spacing: .9px;
+      text-transform: uppercase;
     }
-    .locations-page .hours-list {
+
+    .locations-page .schedule-strip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--navy);
+    }
+
+    /* ============================ SEDES Y CANALES ============================ */
+
+    .locations-page .hubs {
+      background: var(--white);
+    }
+
+    .locations-page .hubs-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 44px;
     }
-    .locations-page .hours-card {
+
+    .locations-page .hub-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid #d5dfe8;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(6, 49, 93, .06);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 230px;
-      padding: 28px 26px;
-      background: #ffffff;
-      border: 1px solid var(--uv-border);
-      border-top: 4px solid var(--uv-navy);
     }
-    .locations-page .hours-card-label {
+
+    .locations-page .hub-card.featured {
+      border: 2px solid var(--yellow);
+    }
+
+    .locations-page .hub-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 28px;
+    }
+
+    .locations-page .hub-card:nth-child(2) .hub-header {
+      background: var(--teal);
+    }
+
+    .locations-page .hub-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .locations-page .hub-header h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .locations-page .hub-header p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .9);
+    }
+
+    .locations-page .hub-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 18px;
+    }
+
+    .locations-page .info-row {
+      border-bottom: 1px solid #edf1f5;
+      padding-bottom: 14px;
+    }
+
+    .locations-page .info-row:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .locations-page .info-row span {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .locations-page .info-row strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .locations-page .info-row small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .locations-page .hub-footer {
+      margin-top: auto;
+      padding-top: 10px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 32px;
-    }
-    .locations-page .hours-card-label strong {
-      color: var(--uv-navy);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
-    .locations-page .hours-card-status {
-      padding: 3px 9px;
-      background: rgba(13, 155, 154, 0.14);
-      color: var(--uv-turquoise);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    .locations-page .hours-card-time {
-      margin: 0;
-      color: var(--uv-navy);
-      font-family: var(--display);
-      font-size: clamp(23px, 2.4vw, 32px);
-      font-weight: 700;
-      letter-spacing: -0.8px;
-      line-height: 1.2;
-    }
-    .locations-page .hours-card-description {
-      margin: 14px 0 0;
-      color: var(--uv-muted);
-      font-size: 12px;
-      line-height: 1.7;
     }
 
-    .locations-page .hours-information {
+    /* ============================ RESUMEN DE HORARIOS ============================ */
+
+    .locations-page .hours-section {
+      background: var(--surface);
+      border-top: 4px solid var(--teal);
+    }
+
+    .locations-page .hours-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-      margin-top: 45px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 38px;
     }
-    .locations-page .hours-information-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      padding: 26px;
-      background: #ffffff;
-      border-left: 4px solid var(--uv-gold);
+
+    .locations-page .hour-box {
+      background: var(--white);
+      border-radius: 15px;
+      padding: 28px;
+      border-top: 4px solid var(--navy);
+      box-shadow: 0 8px 22px rgba(6, 49, 93, .05);
     }
-    .locations-page .hours-information-number {
-      flex: 0 0 auto;
-      padding: 4px 10px;
-      background: var(--uv-navy);
-      color: var(--uv-gold);
-      font-family: var(--display);
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.2;
+
+    .locations-page .hour-box.online {
+      border-top-color: var(--yellow);
     }
-    .locations-page .hours-information-content h3 {
-      margin: 0 0 10px;
-      color: var(--uv-navy);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+
+    .locations-page .hour-box h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
     }
-    .locations-page .hours-information-content p {
-      margin: 0;
-      color: var(--uv-muted);
+
+    .locations-page .hour-main {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .locations-page .hour-box p {
       font-size: 13px;
+      color: var(--muted);
       line-height: 1.8;
     }
-    .locations-page .hours-information-content a {
-      color: var(--uv-navy);
-      font-weight: 600;
-      text-decoration: underline;
-      text-decoration-color: var(--uv-turquoise);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 4px;
+
+    /* ============================ RESPONSIVE ============================ */
+
+    @media (max-width: 780px) {
+      .locations-page .hubs-grid,
+      .locations-page .hours-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* CIERRE */
-    .locations-page .locations-cta {
-      padding: clamp(75px, 9vw, 115px) 20px;
-      background: var(--uv-navy);
-      color: var(--uv-text-light);
-      text-align: center;
-      border-top: 4px solid var(--uv-gold);
-    }
-    .locations-page .locations-cta .eyebrow {
-      background: rgba(0, 199, 194, 0.16);
-      color: var(--uv-cyan);
-    }
-    .locations-page .locations-cta h2 {
-      max-width: 780px;
-      margin: 0 auto;
-      color: var(--uv-text-light);
-      font-family: var(--display);
-      font-size: clamp(34px, 4.8vw, 58px);
-      font-weight: 700;
-      letter-spacing: -1.4px;
-      line-height: 1.08;
-    }
-    .locations-page .locations-cta h2 em {
-      color: var(--uv-gold);
-      font-style: normal;
-    }
-    .locations-page .locations-cta p {
-      max-width: 550px;
-      margin: 22px auto 0;
-      color: var(--uv-muted-light);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-    .locations-page .locations-cta .text-link {
-      margin-top: 30px;
-      border-color: var(--uv-gold);
-      color: var(--uv-text-light);
-    }
-    .locations-page .locations-cta .text-link:hover {
-      border-color: var(--uv-cyan);
-      color: var(--uv-gold);
-    }
-    .locations-page .locations-cta .text-link__arrow {
-      filter: brightness(0) invert(1);
-    }
+    @media (max-width: 700px) {
+      .locations-page .container {
+        width: calc(100% - 34px);
+      }
 
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .locations-page .location-section { grid-template-columns: 1fr; gap: 45px; }
-      .locations-page .location-map-frame { aspect-ratio: 16 / 10; }
-      .locations-page .hours-card { padding: 24px 18px; }
-    }
-    @media (max-width: 760px) {
-      .locations-page .hours-heading { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 35px; }
-      .locations-page .hours-list { grid-template-columns: 1fr; gap: 16px; }
-      .locations-page .hours-card { min-height: auto; padding: 24px 20px; }
-      .locations-page .hours-card-label { margin-bottom: 16px; }
-      .locations-page .hours-information { grid-template-columns: 1fr; gap: 20px; margin-top: 32px; }
-    }
-    @media (max-width: 420px) {
-      .locations-page .location-details { grid-template-columns: 1fr; gap: 20px; }
-      .locations-page .location-map-caption { align-items: flex-start; flex-direction: column; }
-      .locations-page .location-map-caption span:last-child { text-align: left; }
-    }
-    @media (max-width: 340px) {
-      .locations-page .location-actions { align-items: flex-start; flex-direction: column; }
+      .locations-page .section {
+        padding: 72px 0;
+      }
+
+      .locations-page .hero {
+        padding: 96px 0 72px;
+      }
+
+      .locations-page .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
     }
   </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ClothingStore",
-    "name": "Hernández & Romero",
-    "description": "Marca de moda y personalización textil.",
-    "geo": { "@type": "GeoCoordinates", "latitude": 13.66513189731903, "longitude": -88.20953299819386 },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "17:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "08:00", "closes": "16:00" }
-    ]
-  }
-  </script>
 </head>
 
 <body data-page="sedes">
 
+  <!-- HEADER COMPARTIDO -->
   <div data-layout="header"></div>
 
-  <main class="locations-page">
+  <main id="main-content" class="locations-page">
 
-    <section class="page-intro">
-      <div class="locations-container">
-        <span class="eyebrow">Hernández &amp; Romero · Ubicación</span>
-        <h1 class="page-title">Un espacio para descubrir <em>tu estilo.</em></h1>
-        <p class="page-description">
-          Conoce nuestra sede central, consulta los horarios de atención
-          y encuentra la información necesaria para visitarnos.
-        </p>
-      </div>
-    </section>
-
-    <section class="locations-container location-section">
-      <div class="location-copy">
-        <span class="location-kicker">Nuestra ubicación</span>
-        <h2 class="location-title">Sede central</h2>
-        <p class="location-description">
-          Nuestra sede central es el punto de atención presencial de
-          Hernández &amp; Romero. Consulta la ubicación en el mapa
-          y revisa nuestros horarios antes de organizar tu visita.
-        </p>
-        <dl class="location-details">
-          <div class="location-detail"><dt>Establecimiento</dt><dd>Hernández &amp; Romero</dd></div>
-          <div class="location-detail"><dt>Atención</dt><dd>Presencial y tienda en línea</dd></div>
-          <div class="location-detail"><dt>Días de atención</dt><dd>Martes a domingo</dd></div>
-          <div class="location-detail"><dt>Horario habitual</dt><dd>Según el día de atención</dd></div>
-        </dl>
-        <div class="location-actions">
-          <a class="text-link" href="https://www.google.com/maps/dir/?api=1&destination=13.66513189731903%2C-88.20953299819386" target="_blank" rel="noopener noreferrer">
-            Cómo llegar
-            <img class="text-link__arrow" src="assets/flechasinfondo.svg" alt="" aria-hidden="true">
-          </a>
-        </div>
-      </div>
-
-      <div class="location-map">
-        <div class="location-map-frame">
-          <iframe
-            src="https://www.google.com/maps?q=13.66513189731903,-88.20953299819386&z=16&output=embed"
-            title="Ubicación de la sede central de Hernández & Romero"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <div class="location-map-caption">
-          <span>Hernández &amp; Romero · Sede central</span>
-          <span>Ubicación en Google Maps</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="hours-section">
-      <div class="locations-container">
-        <div class="hours-heading">
-          <div class="hours-heading-copy">
-            <span class="eyebrow">Planifica tu visita</span>
-            <h2 class="hours-title">Horarios de atención</h2>
+    <!-- PORTADA -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-pill"><span></span> Atención Presencial y Digital</div>
+          <h1>
+            Sede Central y<br>
+            <em>Tienda en Línea.</em>
+          </h1>
+          <p>
+            Visítanos en nuestra Sede Central todos los días de 8:00 a. m. a 4:00 p. m.
+            o realiza tus pedidos en cualquier momento a través de nuestra tienda en línea
+            disponible las 24 horas, todos los días.
+          </p>
+          <div class="hero-actions">
+            <a href="tienda.html" class="btn btn-primary">Ir a la tienda en línea ↗</a>
+            <a href="#horarios" class="btn btn-outline">Ver horarios de atención</a>
           </div>
-          <p class="hours-timezone">Hora local · El Salvador (UTC−6)</p>
         </div>
+      </div>
+    </section>
 
-        <div class="hours-list">
-          <article class="hours-card">
-            <div class="hours-card-label">
-              <strong>Martes a viernes</strong>
-              <span class="hours-card-status">Abierto</span>
+    <!-- FRANJA DE HORARIOS -->
+    <div class="schedule-strip">
+      <div class="container schedule-strip-inner">
+        <span>Sede Central: Lunes a Domingo · 8:00 a. m. – 4:00 p. m.</span>
+        <i class="dot"></i>
+        <span>Tienda en Línea: Abierta 24/7</span>
+      </div>
+    </div>
+
+    <!-- SEDE CENTRAL Y TIENDA EN LÍNEA -->
+    <section class="section hubs" id="horarios">
+      <div class="container">
+        <div class="section-tag">Puntos de atención</div>
+        <h2 class="section-title">
+          Dos formas de <span class="highlight">conectarte</span> con nosotros.
+        </h2>
+        <p class="section-description">
+          Coordinamos atención presencial en nuestra Sede Central y recepción continua
+          de pedidos digitales a través de la tienda en línea.
+        </p>
+
+        <div class="hubs-grid">
+          <article class="hub-card featured">
+            <div class="hub-header">
+              <span class="hub-badge">Presencial · Todos los días</span>
+              <h2>Sede Central</h2>
+              <p>Atención directa, consulta de tallas, muestras y seguimiento de pedidos.</p>
             </div>
-            <div>
-              <p class="hours-card-time">7:00 a.m. – 5:00 p.m.</p>
-              <p class="hours-card-description">Atención presencial durante toda la jornada, sin cierre al mediodía.</p>
+            <div class="hub-body">
+              <div class="info-row">
+                <span>Horario de atención</span>
+                <strong>Todos los días · 8:00 a. m. a 4:00 p. m.</strong>
+                <small>Atención continua de lunes a domingo dentro de ese horario.</small>
+              </div>
+              <div class="info-row">
+                <span>Servicios en sede</span>
+                <strong>Asesoría, cotizaciones y coordinación</strong>
+                <small>Ideal para revisar propuestas educativas, salones, equipos y retiros coordinados.</small>
+              </div>
+              <div class="hub-footer">
+                <a href="education.html#cotizar" class="btn btn-navy">Solicitar cotización</a>
+              </div>
             </div>
           </article>
 
-          <article class="hours-card">
-            <div class="hours-card-label">
-              <strong>Sábados</strong>
-              <span class="hours-card-status">Abierto</span>
+          <article class="hub-card">
+            <div class="hub-header">
+              <span class="hub-badge">Digital · 24/7</span>
+              <h2>Tienda en Línea</h2>
+              <p>Explora el catálogo y realiza tus pedidos a cualquier hora desde cualquier lugar.</p>
             </div>
-            <div>
-              <p class="hours-card-time">8:00 a.m. – 4:00 p.m.</p>
-              <p class="hours-card-description">Atención presencial durante toda la jornada, sin cierre al mediodía.</p>
-            </div>
-          </article>
-
-          <article class="hours-card">
-            <div class="hours-card-label">
-              <strong>Domingos</strong>
-              <span class="hours-card-status">Abierto</span>
-            </div>
-            <div>
-              <p class="hours-card-time">8:00 a.m. – 4:00 p.m.</p>
-              <p class="hours-card-description">Atención presencial durante toda la jornada, sin cierre al mediodía.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="hours-information">
-          <article class="hours-information-item">
-            <span class="hours-information-number">01</span>
-            <div class="hours-information-content">
-              <h3>Lunes · Atención en línea</h3>
-              <p>
-                La sede física permanece cerrada los lunes.
-                Nuestra tienda en línea continúa disponible.
-                Puedes consultar nuestra <a href="tienda.html">tienda en línea</a>.
-              </p>
-            </div>
-          </article>
-
-          <article class="hours-information-item">
-            <span class="hours-information-number">02</span>
-            <div class="hours-information-content">
-              <h3>Festivos y fechas especiales</h3>
-              <p>
-                Durante días festivos, asuetos u otras fechas especiales,
-                los horarios pueden modificarse. Para confirmar la atención,
-                consulta nuestros medios de contacto o visita la sede central
-                con antelación.
-              </p>
+            <div class="hub-body">
+              <div class="info-row">
+                <span>Disponibilidad</span>
+                <strong>24 horas, los 7 días de la semana (24/7)</strong>
+                <small>Recepción de pedidos activa de forma ininterrumpida.</small>
+              </div>
+              <div class="info-row">
+                <span>Gestión y seguimiento</span>
+                <strong>Catálogo y pedidos en línea</strong>
+                <small>Los pedidos recibidos se procesan y coordinan según la programación de producción y entrega.</small>
+              </div>
+              <div class="hub-footer">
+                <a href="tienda.html" class="btn btn-primary">Explorar tienda en línea ↗</a>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="locations-cta">
-      <span class="eyebrow">Hernández &amp; Romero</span>
-      <h2>Tu estilo merece una <em>nueva perspectiva.</em></h2>
-      <p>Explora nuestra propuesta y descubre las posibilidades de moda y personalización textil de H&amp;R.</p>
-      <a class="text-link" href="tienda.html">
-        Ir a tienda
-        <img class="text-link__arrow" src="assets/flechasinfondo.svg" alt="" aria-hidden="true">
-      </a>
+    <!-- RESUMEN DE HORARIOS -->
+    <section class="section hours-section">
+      <div class="container">
+        <div class="section-tag">Horarios oficiales</div>
+        <h2 class="section-title">Resumen de cobertura.</h2>
+
+        <div class="hours-grid">
+          <div class="hour-box">
+            <h3>Sede Central</h3>
+            <div class="hour-main">Todos los días · 8:00 a. m. – 4:00 p. m.</div>
+            <p>
+              Abierta de lunes a domingo de 8:00 a. m. a 4:00 p. m. para atención presencial
+              y coordinación de pedidos.
+            </p>
+          </div>
+
+          <div class="hour-box online">
+            <h3>Tienda en Línea</h3>
+            <div class="hour-main">Pedidos 24/7 (todos los días, 24 horas)</div>
+            <p>
+              Disponible las 24 horas del día para realizar pedidos en línea en cualquier momento
+              de la semana.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
 
+  <!-- FOOTER COMPARTIDO -->
   <div data-layout="footer"></div>
-  <script src="layouts/layouts.js" defer></script>
 
+  <script src="layouts/layouts.js" defer></script>
 </body>
 </html>
