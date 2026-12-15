@@ -4,78 +4,389 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e9">
-  <title>Tienda | H&R</title>
-  <meta name="description" content="Conoce cómo realizar tus pedidos en Hernández & Romero.">
+
+  <title>Tienda en línea | Hernández & Romero</title>
+
+  <meta
+    name="description"
+    content="Explora la tienda en línea de Hernández & Romero. Consulta colecciones, prendas y opciones de personalización textil directamente desde nuestro sitio."
+  >
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    /* =====================================================
+       H&R · TIENDA EN LÍNEA (EMBED ZOHO COMMERCE)
+       La tienda se carga dentro del sitio mediante un iframe
+       a pantalla completa. El header/footer siguen siendo los
+       del sitio (layouts.js).
+    ===================================================== */
+
+    .store-embed-page {
+      --se-ink: #171715;
+      --se-dark: #22221f;
+      --se-cream: #f3f0e9;
+      --se-soft: #e9e5dc;
+      --se-muted: #5a5750;
+      --se-gold: #b5a17d;
+      --se-border: rgba(36, 35, 31, 0.14);
+
+      /* ⚠️ Ajusta esta variable a la altura real del header fijo.
+         Si tu header NO es fijo, ponlo en 0px. */
+      --se-header-h: 88px;
+
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-width: 0;
+      height: 100vh;
+      height: 100dvh;
+      padding-top: var(--se-header-h);
+      overflow: hidden;
+      background: var(--se-cream);
+      color: var(--se-ink);
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .store-embed-page *,
+    .store-embed-page *::before,
+    .store-embed-page *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    .store-embed-page img { display: block; max-width: 100%; }
+
+    /* ---------------- BARRA SUPERIOR ---------------- */
+    .store-embed-page .se-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 13px clamp(18px, 4vw, 40px);
+      border-bottom: 1px solid var(--se-border);
+      background: var(--se-cream);
+    }
+
+    .store-embed-page .se-bar-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--se-ink);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .store-embed-page .se-bar-title::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 6px;
+      height: 6px;
+      background: var(--se-gold);
+      transform: rotate(45deg);
+    }
+
+    .store-embed-page .se-bar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--se-ink);
+      color: var(--se-ink);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: border-color 0.25s ease;
+    }
+
+    .store-embed-page .se-bar-link:hover { border-color: var(--se-gold); }
+
+    .store-embed-page .se-bar-link:focus-visible {
+      outline: 2px solid var(--se-gold);
+      outline-offset: 4px;
+    }
+
+    /* ---------------- MARCO DEL IFRAME ---------------- */
+    .store-embed-page .se-frame-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      background: #ffffff;
+      isolation: isolate;
+    }
+
+    .store-embed-page .se-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .store-embed-page .se-frame.is-ready { opacity: 1; }
+
+    /* ---------------- LOADER ---------------- */
+    .store-embed-page .se-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px;
+      background: var(--se-cream);
+      color: var(--se-muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-align: center;
+      text-transform: uppercase;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .store-embed-page .se-loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .store-embed-page .se-loader-dot {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--se-border);
+      border-top-color: var(--se-gold);
+      border-radius: 50%;
+      animation: se-spin 1s linear infinite;
+    }
+
+    @keyframes se-spin { to { transform: rotate(360deg); } }
+
+    /* ---------------- FALLBACK ---------------- */
+    .store-embed-page .se-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 30px;
+      background: var(--se-cream);
+      text-align: center;
+    }
+
+    .store-embed-page .se-fallback.is-visible { display: flex; }
+
+    .store-embed-page .se-fallback h2 {
+      margin: 0;
+      max-width: 560px;
+      font-family: "Bodoni Moda", "Times New Roman", serif;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--se-ink);
+    }
+
+    .store-embed-page .se-fallback p {
+      max-width: 440px;
+      margin: 0;
+      color: var(--se-muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .store-embed-page .se-fallback .se-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 0 24px;
+      border: 1px solid var(--se-ink);
+      background: var(--se-ink);
+      color: var(--se-cream);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-decoration: none;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .store-embed-page .se-fallback .se-button:hover {
+      background: transparent;
+      color: var(--se-ink);
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 760px) {
+      .store-embed-page { --se-header-h: 64px; }
+
+      .store-embed-page .se-bar {
+        padding: 11px 18px;
+        gap: 12px;
+      }
+
+      .store-embed-page .se-bar-title {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+
+      .store-embed-page .se-bar-link {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .store-embed-page .se-bar {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .store-embed-page *,
+      .store-embed-page *::before,
+      .store-embed-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
-<body data-page="tienda">
+
+<body data-page="tienda-online">
+
+  <!-- HEADER COMPARTIDO -->
   <div data-layout="header"></div>
 
-  <main id="main-content">
-    <section class="page-intro page-shell">
-      <span class="eyebrow">H&R · Experiencia de compra</span>
-      <h1 class="page-title">Tu elección.<br>Nuestra atención.</h1>
-      <p class="page-description">
-        Comprar en Hernández & Romero comienza con una conversación.
-        Escríbenos para consultar productos, disponibilidad y detalles de tu pedido.
-      </p>
+  <main id="main-content" class="store-embed-page">
+
+    <!-- BARRA SUPERIOR -->
+    <section class="se-bar" aria-label="Información de la tienda en línea">
+      <span class="se-bar-title">Tienda en línea · Hernández &amp; Romero</span>
+
+      <a
+        class="se-bar-link"
+        href="https://hr-store.zohoecommerce.com/collections/all-products"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Abrir en nueva pestaña
+        <span aria-hidden="true">↗</span>
+      </a>
     </section>
 
-    <section class="page-shell">
-      <div class="store-panel">
-        <div class="store-panel__content">
-          <span class="eyebrow">Atención personalizada</span>
-          <h2>Una experiencia de compra directa.</h2>
-          <p>
-            Nuestro canal de pedidos será WhatsApp.
-            Podrás consultarnos sobre prendas, tallas, disponibilidad
-            y condiciones de entrega antes de confirmar tu compra.
-          </p>
-          <!-- TODO: reemplaza 50300000000 por el WhatsApp oficial -->
-          <a class="whatsapp-link"
-             href="https://wa.me/50376314500?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20H%26R"
-             target="_blank" rel="noopener noreferrer">
-            Consultar por WhatsApp ↗
-          </a>
-          
-        </div>
-        <div class="store-panel__image" role="img"
-          aria-label="Imagen editorial de moda"></div>
+    <!-- CONTENEDOR DEL EMBED -->
+    <section class="se-frame-wrap">
+
+      <!-- LOADER -->
+      <div class="se-loader" id="store-loader" aria-hidden="true">
+        <span class="se-loader-dot" aria-hidden="true"></span>
+        <span>Cargando tienda en línea…</span>
       </div>
-    </section>
 
-    <section class="dark-section">
-      <div class="page-shell">
-        <span class="eyebrow">Cómo comprar</span>
-        <h2 class="section-heading">Tres pasos para comenzar.</h2>
-        <div class="values-grid">
-          <article class="value-card">
-            <h3>01. Explora</h3>
-            <p>Consulta las propuestas disponibles en nuestro catálogo.</p>
-          </article>
-          <article class="value-card">
-            <h3>02. Escríbenos</h3>
-            <p>Indica el producto que te interesa y consulta sus detalles.</p>
-          </article>
-          <article class="value-card">
-            <h3>03. Confirma</h3>
-            <p>Revisa con nuestro equipo el precio, disponibilidad y entrega antes de confirmar.</p>
-          </article>
-        </div>
+      <!-- FALLBACK (solo si tarda demasiado) -->
+      <div class="se-fallback" id="store-fallback" aria-live="polite">
+        <h2>La tienda está tardando en cargar.</h2>
+        <p>
+          Algunos navegadores bloquean la carga de tiendas externas
+          por seguridad. Puedes abrirla en una nueva pestaña sin
+          salir de tu recorrido.
+        </p>
+        <a
+          class="se-button"
+          href="https://hr-store.zohoecommerce.com/collections/all-products"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir tienda en nueva pestaña ↗
+        </a>
       </div>
+
+      <!-- IFRAME DE LA TIENDA ZOHO -->
+      <iframe
+        id="store-iframe"
+        class="se-frame"
+        src="https://hr-store.zohoecommerce.com/collections/all-products"
+        title="Tienda en línea de Hernández & Romero"
+        loading="eager"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="payment; clipboard-write; encrypted-media; autoplay; fullscreen"
+        allowfullscreen
+      ></iframe>
+
     </section>
 
-    <section class="page-intro page-shell">
-      <span class="eyebrow">¿Tienes alguna consulta?</span>
-      <h2 class="section-heading">Estamos para atenderte.</h2>
-      <a class="text-link" href="catalogo.html">Volver al catálogo ↗</a>
-    </section>
   </main>
 
+  <!-- FOOTER COMPARTIDO -->
   <div data-layout="footer"></div>
+
+  <!-- SISTEMA DE LAYOUTS -->
   <script src="layouts/layouts.js" defer></script>
+
+  <!-- LÓGICA DE CARGA DEL IFRAME -->
+  <script>
+    (function () {
+      "use strict";
+
+      var iframe   = document.getElementById("store-iframe");
+      var loader   = document.getElementById("store-loader");
+      var fallback = document.getElementById("store-fallback");
+
+      if (!iframe) return;
+
+      var loaded = false;
+
+      /* Si en 12 s no ha cargado, mostramos el fallback */
+      var fallbackTimer = window.setTimeout(function () {
+        if (!loaded) {
+          if (loader)   loader.classList.add("is-hidden");
+          if (fallback) fallback.classList.add("is-visible");
+        }
+      }, 12000);
+
+      iframe.addEventListener("load", function () {
+        loaded = true;
+        window.clearTimeout(fallbackTimer);
+        if (loader)   loader.classList.add("is-hidden");
+        if (fallback) fallback.classList.remove("is-visible");
+        iframe.classList.add("is-ready");
+      });
+
+      /* Seguridad extra: pasados 20 s ocultamos el loader aunque
+         el evento load no haya disparado (evita quedar "cargando"
+         indefinidamente en navegadores con bloqueos). */
+      window.setTimeout(function () {
+        if (loader) loader.classList.add("is-hidden");
+      }, 20000);
+
+    })();
+  </script>
+
 </body>
 </html>
