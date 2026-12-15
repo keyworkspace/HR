@@ -1,10 +1,6 @@
 /* =====================================================
-   SISTEMA VISUAL GLOBAL
-   Versión consolidada y depurada
-
-   Plus Jakarta Sans (700) → Display y encabezados
-   Plus Jakarta Sans (400) → UI, navegación, contenido y metadatos
-
+   SISTEMA VISUAL GLOBAL - @univo
+   Tipografía: Plus Jakarta Sans (700 y 400)
    Páginas activas:
    - index.html
    - tienda.html
@@ -15,13 +11,7 @@
    - 404.html
 ===================================================== */
 
-
-/* =====================================================
-   01. VARIABLES GLOBALES
-===================================================== */
-
 :root {
-  /* Paleta principal */
   --navy: #06315d;
   --navy-dark: #042240;
   --gold: #f6b715;
@@ -31,20 +21,16 @@
   --neutral-gray: #e6e5e3;
   --promo-red: #c82333;
 
-  /* Tipografías */
   --display: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
   --sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
 
-  /* Dimensiones */
   --page-padding: clamp(20px, 7vw, 110px);
   --header-height: 88px;
   --content-width: 1440px;
 
-  /* Transiciones */
   --transition: 0.35s ease;
   --uv-transition: 0.3s ease;
 
-  /* Tokens globales */
   --uv-bg: #ffffff;
   --uv-bg-soft: #e6e5e3;
   --uv-bg-dark: #06315d;
@@ -72,11 +58,6 @@
   --uv-sans: var(--sans);
 }
 
-
-/* =====================================================
-   02. RESET Y BASE
-===================================================== */
-
 *,
 *::before,
 *::after {
@@ -92,24 +73,17 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-
   background: var(--uv-bg);
   color: var(--uv-text);
-
   font-family: var(--sans);
   font-size: 15px;
   font-weight: 400;
   line-height: 1.65;
   letter-spacing: -0.005em;
-
-  overflow-x: hidden;
   overflow-x: clip;
-
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
   text-rendering: optimizeLegibility;
-  font-feature-settings: "kern", "liga", "calt", "ss01";
 }
 
 body.menu-open {
@@ -170,61 +144,43 @@ p {
   color: var(--navy);
 }
 
-
-/* =====================================================
-   03. SKIP LINK
-===================================================== */
-
+/* Skip Link */
 .skip-link {
   position: fixed;
   z-index: 10000;
-
   top: -100px;
   left: 20px;
-
   padding: 12px 20px;
-
   background: var(--uv-bg-dark);
   color: var(--white);
-
   font-family: var(--sans);
   font-size: 13px;
-
-  text-decoration: none;
 }
 
 .skip-link:focus {
   top: 15px;
 }
 
-
-/* =====================================================
-   04. HEADER WRAPPER
-===================================================== */
+/* Header & Footer */
+[data-layout="header"],
+[data-layout="footer"] {
+  display: block;
+  width: 100%;
+}
 
 [data-layout="header"] {
   position: sticky;
   top: 0;
   z-index: 1000;
-
-  width: 100%;
 }
-
-
-/* =====================================================
-   05. SITE HEADER
-===================================================== */
 
 .site-header {
   position: relative;
   width: 100%;
-
   background: rgba(255, 255, 255, 0.97);
   border-bottom: 2px solid var(--turquoise);
-
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-
   transition:
     background var(--uv-transition),
     box-shadow var(--uv-transition);
@@ -239,19 +195,11 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   width: min(92%, 1500px);
   min-height: var(--header-height);
-
   margin-inline: auto;
-
   gap: clamp(18px, 3vw, 42px);
 }
-
-
-/* =====================================================
-   06. BRAND
-===================================================== */
 
 .site-header .brand {
   display: inline-flex;
@@ -259,35 +207,25 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   min-width: 0;
   gap: 0;
-
   color: var(--navy);
-  text-decoration: none;
 }
 
 .site-header .brand__monogram {
   display: block;
-
   margin: 0;
-
   color: var(--navy);
   font-family: var(--display);
-
   font-size: clamp(32px, 2.8vw, 40px);
   font-weight: 700;
-  font-style: normal;
-
   line-height: 0.9;
   letter-spacing: -1.5px;
-
   white-space: nowrap;
 }
 
 .site-header .brand__monogram span {
   padding-inline: 1px;
-
   color: var(--turquoise);
   font: inherit;
   letter-spacing: inherit;
@@ -295,73 +233,49 @@ p {
 
 .site-header .brand__name {
   display: block;
-
   margin: 8px 0 0;
-
   color: var(--navy);
   font-family: var(--sans);
-
   font-size: 8px;
   font-weight: 700;
-
   letter-spacing: 1.5px;
   line-height: 1;
-
   white-space: nowrap;
   text-transform: uppercase;
 }
-
-
-/* =====================================================
-   07. NAVEGACIÓN PRINCIPAL
-===================================================== */
 
 .site-header .primary-nav {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-
   min-width: 0;
   gap: clamp(16px, 2.3vw, 34px);
 }
 
 .site-header .primary-nav a {
   position: relative;
-
   padding-block: 12px;
-
   color: var(--navy);
   font-family: var(--sans);
-
   font-size: 11px;
   font-weight: 700;
-
   letter-spacing: 0.6px;
   line-height: 1.3;
-
-  text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
-
   transition: color var(--uv-transition);
 }
 
 .site-header .primary-nav a:not(.nav-store)::after {
   position: absolute;
-
   right: 0;
   bottom: 4px;
   left: 0;
-
   height: 2px;
-
   background: var(--gold);
-
   content: "";
-
   transform: scaleX(0);
   transform-origin: right;
-
   transition: transform var(--uv-transition);
 }
 
@@ -371,28 +285,18 @@ p {
   transform-origin: left;
 }
 
-.site-header .primary-nav a:hover,
-.site-header .primary-nav a[aria-current="page"] {
-  color: var(--navy);
-}
-
 .site-header .primary-nav .nav-store {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   flex: 0 0 auto;
-  gap: 12px;
-
+  gap: 10px;
   min-height: 44px;
   padding: 0 22px;
-
   border: 1px solid var(--navy);
   background: var(--gold);
-
   color: var(--navy);
   font-size: 11px;
-
   transition:
     background var(--uv-transition),
     color var(--uv-transition),
@@ -406,37 +310,23 @@ p {
   color: var(--white);
 }
 
-
-/* =====================================================
-   08. BOTÓN MENÚ MÓVIL
-===================================================== */
-
 .nav-toggle {
   display: none;
-
   flex-shrink: 0;
-
   width: 45px;
   height: 45px;
-
   padding: 10px;
-
   border: 1px solid rgba(6, 49, 93, 0.25);
   background: transparent;
-
   cursor: pointer;
 }
 
 .nav-toggle span {
   display: block;
-
   width: 22px;
   height: 2px;
-
   margin: 7px auto;
-
   background: var(--navy);
-
   transition: transform var(--uv-transition);
 }
 
@@ -448,17 +338,11 @@ p {
   transform: translateY(-4.5px) rotate(-45deg);
 }
 
-
-/* =====================================================
-   09. FOOTER
-===================================================== */
-
+/* Footer */
 .site-footer {
   position: relative;
   overflow: hidden;
-
   padding: 85px max(5%, calc((100% - 1380px) / 2)) 25px;
-
   background: var(--navy);
   color: var(--white);
   border-top: 4px solid var(--gold);
@@ -479,13 +363,9 @@ p {
 .site-footer__main {
   position: relative;
   z-index: 1;
-
   display: grid;
-
   grid-template-columns: 1.55fr 1fr 1.25fr 1fr;
-
   gap: 55px;
-
   padding-bottom: 70px;
 }
 
@@ -494,23 +374,16 @@ p {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-
   min-width: 0;
-  gap: 0;
-
   color: var(--white);
-  text-decoration: none;
 }
 
 .site-footer .brand--footer .brand__monogram {
   margin: 0;
-
   color: var(--white);
   font-family: var(--display);
-
   font-size: 40px;
   font-weight: 700;
-
   line-height: 0.9;
   letter-spacing: -1.5px;
 }
@@ -523,30 +396,22 @@ p {
 
 .site-footer .brand--footer .brand__name {
   margin: 8px 0 0;
-
   color: var(--white);
   font-family: var(--sans);
-
   font-size: 8px;
   font-weight: 700;
-
   letter-spacing: 1.5px;
   line-height: 1;
-
   text-transform: uppercase;
 }
 
 .site-footer .footer-brand p {
   max-width: 280px;
-
   margin: 28px 0 0;
-
   color: var(--gold);
   font-family: var(--display);
-
   font-size: 20px;
   font-weight: 700;
-
   line-height: 1.35;
 }
 
@@ -554,23 +419,18 @@ p {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-
   min-width: 0;
   gap: 15px;
 }
 
 .site-footer .footer-column h2 {
   margin: 5px 0 16px;
-
   color: var(--gold);
   font-family: var(--sans);
-
   font-size: 11px;
   font-weight: 700;
-
   letter-spacing: 1.5px;
   line-height: 1.3;
-
   text-transform: uppercase;
 }
 
@@ -578,16 +438,10 @@ p {
 .site-footer .footer-column span {
   color: #e6eef5;
   font-family: var(--sans);
-
   font-size: 13px;
   font-weight: 400;
-
   line-height: 1.55;
-  letter-spacing: 0;
-
   overflow-wrap: anywhere;
-  text-decoration: none;
-
   transition: color var(--uv-transition);
 }
 
@@ -598,29 +452,21 @@ p {
 .site-footer__bottom {
   position: relative;
   z-index: 1;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-
   gap: 18px;
-
   padding-top: 23px;
-
   border-top: 1px solid var(--uv-border-light);
-
   color: #c7d6e4;
   font-family: var(--sans);
-
   font-size: 11px;
   letter-spacing: 0.4px;
 }
 
 .site-footer .site-footer__bottom a {
   color: inherit;
-  text-decoration: none;
-
   transition: color var(--uv-transition);
 }
 
@@ -628,11 +474,7 @@ p {
   color: var(--gold);
 }
 
-
-/* =====================================================
-   10. CONTENEDORES Y PÁGINAS
-===================================================== */
-
+/* Contenedores y tipografía general */
 .page-shell {
   width: min(90%, var(--uv-container));
   margin-inline: auto;
@@ -651,7 +493,6 @@ section {
 .page-intro {
   padding-top: clamp(90px, 11vw, 155px);
   padding-bottom: clamp(65px, 8vw, 110px);
-
   text-align: center;
 }
 
@@ -670,69 +511,49 @@ section {
 
 .eyebrow {
   display: inline-block;
-
   margin-bottom: 22px;
   padding: 5px 12px;
-
   background: var(--navy);
   color: var(--cyan);
   border-left: 3px solid var(--gold);
   font-family: var(--sans);
-
   font-size: 11px;
   font-weight: 700;
-
   letter-spacing: 2px;
   line-height: 1.5;
-
   text-transform: uppercase;
 }
 
 .page-title {
   max-width: 1050px;
-
   margin: 0 auto;
-
   color: var(--uv-text);
   font-family: var(--display);
-
   font-size: clamp(46px, 6.8vw, 84px);
   font-weight: 700;
-
   letter-spacing: -1.8px;
   line-height: 1.02;
-
   overflow-wrap: anywhere;
 }
 
 .page-description {
   max-width: 640px;
-
   margin: 28px auto 0;
-
   color: var(--uv-muted);
   font-family: var(--sans);
-
   font-size: 15px;
-  font-weight: 400;
-
   line-height: 1.85;
-  letter-spacing: -0.005em;
 }
 
 .section-heading {
   position: relative;
   margin: 0 0 25px;
-
   color: var(--navy);
   font-family: var(--display);
-
   font-size: clamp(32px, 4.2vw, 52px);
   font-weight: 700;
-
   letter-spacing: -0.8px;
   line-height: 1.1;
-
   overflow-wrap: anywhere;
 }
 
@@ -746,35 +567,22 @@ section {
   background: linear-gradient(90deg, var(--cyan), var(--gold));
 }
 
-
-/* =====================================================
-   11. ENLACES Y BOTONES
-===================================================== */
-
+/* Enlaces y botones */
 .text-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   max-width: 100%;
-  gap: 12px;
-
+  gap: 10px;
   min-height: 42px;
   padding-bottom: 6px;
-
   border-bottom: 2px solid var(--uv-gold);
-
   color: var(--uv-text);
   font-family: var(--sans);
-
   font-size: 11px;
   font-weight: 700;
-
   letter-spacing: 1px;
-
-  text-decoration: none;
   text-transform: uppercase;
-
   transition:
     color var(--uv-transition),
     border-color var(--uv-transition);
@@ -789,29 +597,19 @@ section {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   max-width: 100%;
-  gap: 12px;
-
+  gap: 10px;
   min-height: 54px;
   margin-top: 25px;
-
   padding: 0 26px;
-
   background: var(--uv-gold);
   color: var(--uv-bg-dark);
-
   font-family: var(--sans);
-
   font-size: 11px;
   font-weight: 700;
-
   letter-spacing: 1px;
   text-align: center;
-
-  text-decoration: none;
   text-transform: uppercase;
-
   transition:
     background var(--uv-transition),
     color var(--uv-transition),
@@ -821,18 +619,23 @@ section {
 .whatsapp-link:hover {
   background: var(--uv-bg-dark);
   color: var(--white);
-
   transform: translateY(-2px);
 }
 
+.badge-promo {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--promo-red);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
 
-/* =====================================================
-   12. SECCIONES OSCURAS
-===================================================== */
-
+/* Secciones oscuras */
 .dark-section {
   padding: clamp(75px, 9vw, 120px) 0;
-
   background: var(--uv-bg-dark);
   color: var(--uv-text-light);
   border-top: 3px solid var(--uv-cyan);
@@ -857,7 +660,6 @@ section {
 .dark-section p {
   color: var(--uv-muted-light);
   font-family: var(--sans);
-
   font-size: 15px;
   line-height: 1.85;
 }
@@ -873,21 +675,13 @@ section {
   border-left-color: var(--uv-gold);
 }
 
-
-/* =====================================================
-   13. TIENDA
-===================================================== */
-
+/* Tienda */
 .store-panel {
   display: grid;
-
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-
   min-width: 0;
   min-height: 550px;
-
   margin: 0 auto 100px;
-
   background: var(--uv-bg-dark);
   color: var(--uv-text-light);
   border-top: 4px solid var(--uv-gold);
@@ -898,32 +692,24 @@ section {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-
   min-width: 0;
   padding: clamp(35px, 7vw, 95px);
 }
 
 .store-panel__content h2 {
   margin: 0;
-
   color: var(--uv-text-light);
   font-family: var(--display);
-
   font-size: clamp(36px, 4.4vw, 56px);
   font-weight: 700;
-
   line-height: 1.05;
-
   overflow-wrap: anywhere;
 }
 
 .store-panel__content p {
   max-width: 460px;
-
   margin-top: 25px;
-
   color: var(--uv-muted-light);
-
   font-size: 15px;
   line-height: 1.85;
 }
@@ -937,7 +723,6 @@ section {
 .store-panel__image {
   min-width: 0;
   min-height: 400px;
-
   background:
     linear-gradient(
       rgba(6, 49, 93, 0.08),
@@ -947,27 +732,18 @@ section {
     center / cover no-repeat;
 }
 
-
-/* =====================================================
-   14. VALORES Y FILOSOFÍA
-===================================================== */
-
+/* Valores */
 .values-grid {
   display: grid;
-
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
   min-width: 0;
   gap: 40px;
-
   margin-top: 45px;
 }
 
 .value-card {
   min-width: 0;
-
   padding: 27px 0;
-
   border-top: 3px solid var(--uv-gold);
 }
 
@@ -977,40 +753,27 @@ section {
 
 .value-card h3 {
   margin: 0 0 14px;
-
   color: var(--uv-gold);
   font-family: var(--display);
-
   font-size: 26px;
   font-weight: 700;
-
   overflow-wrap: anywhere;
 }
 
 .value-card p {
   max-width: 370px;
-
   margin: 0;
-
   font-size: 14px;
   line-height: 1.75;
 }
 
-
-/* =====================================================
-   15. SOBRE NOSOTROS
-===================================================== */
-
+/* Sobre nosotros */
 .story-grid {
   display: grid;
-
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-
   align-items: center;
-
   min-width: 0;
   gap: clamp(35px, 7vw, 100px);
-
   padding: 0 0 110px;
 }
 
@@ -1020,12 +783,9 @@ section {
 
 .story-image {
   display: block;
-
   width: 100%;
   aspect-ratio: 4 / 5;
-
   object-fit: cover;
-
   background: var(--uv-bg-soft);
   border-left: 4px solid var(--uv-accent);
 }
@@ -1040,26 +800,17 @@ section {
 
 .story-copy p {
   margin-bottom: 18px;
-
   color: var(--uv-muted);
-
   font-size: 15px;
   line-height: 1.9;
 }
 
-
-/* =====================================================
-   16. NOVEDADES
-===================================================== */
-
+/* Novedades */
 .news-grid {
   display: grid;
-
   grid-template-columns: repeat(2, minmax(0, 1fr));
-
   min-width: 0;
   gap: 45px 30px;
-
   padding-bottom: 100px;
 }
 
@@ -1069,16 +820,11 @@ section {
 
 .news-card img {
   display: block;
-
   width: 100%;
-
   aspect-ratio: 16 / 10;
-
   object-fit: cover;
-
   background: var(--uv-bg-soft);
   border-bottom: 3px solid var(--uv-gold);
-
   transition: filter var(--uv-transition);
 }
 
@@ -1088,98 +834,122 @@ section {
 
 .news-card small {
   display: inline-block;
-
   margin-top: 20px;
   padding: 4px 10px;
-
   background: var(--uv-bg-dark);
   color: var(--uv-cyan);
   font-family: var(--sans);
-
   font-size: 11px;
   font-weight: 700;
-
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 .news-card h2 {
   margin: 12px 0;
-
   color: var(--uv-text);
   font-family: var(--display);
-
   font-size: clamp(24px, 2.6vw, 32px);
   font-weight: 700;
-
   line-height: 1.2;
-
   overflow-wrap: anywhere;
 }
 
 .news-card p {
   color: var(--uv-muted);
-
   font-size: 14px;
   line-height: 1.8;
 }
 
-
-/* =====================================================
-   17. SEDES Y ESTADOS VACÍOS (404 / SEDES)
-===================================================== */
-
+/* Sedes y 404 */
 .location-placeholder,
 .empty-state {
   min-width: 0;
-
   margin: 0 0 100px;
-
   padding: clamp(55px, 8vw, 105px) 25px;
-
   border: 1px solid var(--uv-border);
   border-top: 4px solid var(--uv-accent);
-
   background: var(--uv-bg-dark);
   color: var(--uv-text-light);
-
   text-align: center;
 }
 
 .location-placeholder h2,
 .empty-state h2 {
   margin: 0 auto 18px;
-
   color: var(--uv-gold);
   font-family: var(--display);
-
   font-size: clamp(28px, 4vw, 44px);
   font-weight: 700;
-
   line-height: 1.15;
-
   overflow-wrap: anywhere;
 }
 
 .location-placeholder p,
 .empty-state p {
   max-width: 570px;
-
   margin: 0 auto 25px;
-
   color: var(--uv-muted-light);
-
   font-size: 15px;
   line-height: 1.85;
 }
 
+.locations-page .location-section {
+  position: relative;
+  width: 100%;
+  border-top: 3px solid var(--turquoise);
+}
 
-/* =====================================================
-   18. RESPONSIVE — TABLET (≤900px)
-===================================================== */
+.locations-page .location-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 
+.locations-page .location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+
+.locations-page .location-map {
+  width: 100%;
+  border-left: 3px solid var(--gold);
+}
+
+.locations-page .location-map iframe {
+  display: block;
+  width: 100%;
+}
+
+.locations-page .hours-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.locations-page .hours-timezone {
+  color: var(--turquoise);
+  font-weight: 700;
+}
+
+.locations-page .hours-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.locations-page .hours-card {
+  border-top: 3px solid var(--gold);
+}
+
+.locations-page .hours-card:nth-child(2) {
+  border-top-color: var(--cyan);
+}
+
+/* Responsive Tablet */
 @media (max-width: 900px) {
-
   :root {
     --header-height: 76px;
   }
@@ -1202,38 +972,26 @@ section {
   .nav-toggle {
     position: relative;
     z-index: 1002;
-
     display: block;
   }
 
   .site-header .primary-nav {
     position: absolute;
-
     top: 100%;
     right: 0;
     left: 0;
-
     display: none;
-
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-
     gap: 0;
-
-    max-height: calc(100vh - 76px);
     max-height: calc(100svh - 76px);
-
     overflow-y: auto;
     overscroll-behavior: contain;
-
     padding: 14px 5% 30px;
-
     background: var(--white);
-
     border-top: 1px solid rgba(6, 49, 93, 0.1);
     border-bottom: 1px solid var(--uv-border);
-
     box-shadow: 0 20px 30px rgba(6, 49, 93, 0.08);
   }
 
@@ -1243,11 +1001,8 @@ section {
 
   .site-header .primary-nav a {
     width: 100%;
-
     padding: 17px 3px;
-
     border-bottom: 1px solid var(--uv-border);
-
     font-size: 12px;
     letter-spacing: 1px;
   }
@@ -1258,11 +1013,8 @@ section {
 
   .site-header .primary-nav .nav-store {
     width: 100%;
-
     margin-top: 18px;
-
     border: 1px solid var(--navy);
-
     text-align: center;
   }
 
@@ -1284,13 +1036,8 @@ section {
   }
 }
 
-
-/* =====================================================
-   19. RESPONSIVE — MOBILE (≤600px)
-===================================================== */
-
+/* Responsive Móvil */
 @media (max-width: 600px) {
-
   body {
     font-size: 14px;
   }
@@ -1306,7 +1053,6 @@ section {
 
   .site-header .brand__name {
     margin-top: 7px;
-
     font-size: 6.5px;
     letter-spacing: 1px;
   }
@@ -1317,7 +1063,6 @@ section {
   }
 
   .site-header .primary-nav {
-    max-height: calc(100vh - 72px);
     max-height: calc(100svh - 72px);
   }
 
@@ -1374,9 +1119,7 @@ section {
 
   .news-grid {
     grid-template-columns: minmax(0, 1fr);
-
     gap: 35px;
-
     padding-bottom: 70px;
   }
 
@@ -1396,9 +1139,7 @@ section {
 
   .site-footer__main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 40px 22px;
-
     padding-bottom: 45px;
   }
 
@@ -1418,9 +1159,7 @@ section {
   .site-footer__bottom {
     align-items: flex-start;
     flex-direction: column;
-
     gap: 12px;
-
     font-size: 10px;
   }
 
@@ -1429,13 +1168,7 @@ section {
   }
 }
 
-
-/* =====================================================
-   20. RESPONSIVE — TELÉFONOS PEQUEÑOS (≤370px)
-===================================================== */
-
 @media (max-width: 370px) {
-
   .site-header .brand__monogram {
     font-size: 26px;
   }
@@ -1450,271 +1183,13 @@ section {
   }
 }
 
-
-/* =====================================================
-   21. ACCESIBILIDAD — MOVIMIENTO REDUCIDO
-===================================================== */
-
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-
     transition-duration: 0.01ms !important;
   }
-}
-
-
-/* =====================================================
-   22. FLECHAS SVG — SISTEMA GLOBAL
-   Recurso: assets/flechasinfondo.svg
-===================================================== */
-
-.brand-arrow,
-.text-link__arrow {
-  display: inline-block;
-
-  flex: 0 0 auto;
-
-  width: 13px;
-  height: 13px;
-
-  margin: 0;
-
-  object-fit: contain;
-  vertical-align: middle;
-
-  transition:
-    transform var(--uv-transition),
-    filter var(--uv-transition);
-}
-
-.brand-arrow {
-  width: 9px;
-  height: 9px;
-}
-
-.nav-store .brand-arrow {
-  filter: none;
-}
-
-.nav-store:hover .brand-arrow,
-.nav-store:focus-visible .brand-arrow,
-.nav-store[aria-current="page"] .brand-arrow {
-  filter: brightness(0) invert(1);
-  transform: translate(3px, -2px);
-}
-
-.text-link__arrow {
-  filter: none;
-}
-
-.text-link:hover .text-link__arrow,
-.text-link:focus-visible .text-link__arrow {
-  transform: translate(3px, -2px);
-}
-
-.dark-section .text-link__arrow {
-  filter: brightness(0) invert(1);
-}
-
-.whatsapp-link .text-link__arrow {
-  filter: none;
-}
-
-.whatsapp-link:hover .text-link__arrow,
-.whatsapp-link:focus-visible .text-link__arrow {
-  filter: brightness(0) invert(1);
-  transform: translate(3px, -2px);
-}
-
-@media (max-width: 900px) {
-  .brand-arrow {
-    width: 9px;
-    height: 9px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .brand-arrow,
-  .text-link__arrow {
-    transition: none;
-  }
-
-  .nav-store:hover .brand-arrow,
-  .nav-store:focus-visible .brand-arrow,
-  .text-link:hover .text-link__arrow,
-  .text-link:focus-visible .text-link__arrow,
-  .whatsapp-link:hover .text-link__arrow,
-  .whatsapp-link:focus-visible .text-link__arrow {
-    transform: none;
-  }
-}
-
-
-/* =====================================================
-   23. SEDES — CORRECCIONES AISLADAS (.locations-page)
-===================================================== */
-
-.locations-page,
-.locations-page *,
-.locations-page *::before,
-.locations-page *::after {
-  box-sizing: border-box;
-}
-
-.locations-page {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.locations-page .location-section,
-.locations-page .location-copy,
-.locations-page .location-map,
-.locations-page .hours-section,
-.locations-page .hours-heading,
-.locations-page .hours-main,
-.locations-page .hours-list,
-.locations-page .hours-card,
-.locations-page .hours-information,
-.locations-page .hours-information-item,
-.locations-page .hours-information-content {
-  min-width: 0;
-}
-
-.locations-page .location-title,
-.locations-page .location-description,
-.locations-page .location-detail dd,
-.locations-page .hours-title,
-.locations-page .hours-card-label,
-.locations-page .hours-card-label strong,
-.locations-page .hours-card-status,
-.locations-page .hours-card-description,
-.locations-page .hours-information-content h3,
-.locations-page .hours-information-content p {
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-
-.locations-page .location-section {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  border-top: 3px solid var(--turquoise);
-}
-
-.locations-page .location-section::before {
-  content: "";
-  position: absolute;
-  width: 260px;
-  height: 130px;
-  border-top: 4px solid var(--cyan);
-  border-radius: 160px 160px 0 0;
-  right: -50px;
-  top: 24px;
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-.locations-page .location-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-width: 0;
-}
-
-.locations-page .location-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-
-  min-width: 0;
-  gap: 15px;
-}
-
-.locations-page .location-actions .text-link {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
-.locations-page .location-map {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  border-left: 3px solid var(--gold);
-}
-
-.locations-page .location-map iframe {
-  display: block;
-
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.locations-page .location-map-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-
-  min-width: 0;
-  gap: 12px;
-}
-
-.locations-page .location-map-caption span {
-  min-width: 0;
-  max-width: 100%;
-
-  overflow-wrap: anywhere;
-}
-
-.locations-page .hours-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-
-  min-width: 0;
-  gap: 20px;
-}
-
-.locations-page .hours-title {
-  max-width: 100%;
-  min-width: 0;
-}
-
-.locations-page .hours-timezone {
-  max-width: 100%;
-  color: var(--turquoise);
-  font-weight: 700;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.locations-page .hours-list {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.locations-page .hours-card {
-  min-width: 0;
-  max-width: 100%;
-
-  border-top: 3px solid var(--gold);
-  overflow-wrap: anywhere;
-}
-
-.locations-page .hours-card:nth-child(2) {
-  border-top-color: var(--cyan);
 }
