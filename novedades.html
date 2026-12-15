@@ -1,200 +1,42 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#06315d">
-  <title>Novedades | H&R</title>
-  <meta name="description" content="Descubre las novedades y próximos lanzamientos de H&R.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <style>
-    .news-page {
-      --uv-navy: #06315d;
-      --uv-navy-dark: #042240;
-      --uv-gold: #f6b715;
-      --uv-turquoise: #0d9b9a;
-      --uv-cyan: #00c7c2;
-      --np-cream: #ffffff;
-      --np-soft: #e6e5e3;
-      --np-ink: #06315d;
-      --np-dark: #06315d;
-      --np-muted: #425466;
-      --np-light: #ffffff;
-      --np-gold: #f6b715;
-      --np-border: rgba(6, 49, 93, 0.14);
-      --np-serif: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-      --np-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
-      background: var(--np-cream);
-      color: var(--np-ink);
-      font-family: var(--np-sans);
-      width: 100%;
-      min-width: 0;
-      overflow: hidden;
-    }
-    .news-page *, .news-page *::before, .news-page *::after { box-sizing: border-box; }
-    .news-page .page-shell { width: min(90%, 1380px); margin-inline: auto; }
-    .news-page .eyebrow {
-      display: inline-block;
-      margin: 0 0 20px;
-      padding: 4px 10px;
-      background: rgba(13, 155, 154, 0.12);
-      color: var(--uv-turquoise);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    /* INTRO CENTRADA */
-    .news-page .page-intro {
-      padding: clamp(85px, 10vw, 135px) 0 clamp(44px, 5vw, 64px);
-      text-align: center;
-    }
-    .news-page .page-title {
-      margin: 0 auto;
-      color: var(--uv-navy);
-      font-family: var(--np-serif);
-      font-size: clamp(38px, 5.8vw, 78px);
-      font-weight: 700;
-      letter-spacing: -1.8px;
-      line-height: 1.04;
-    }
-    .news-page .page-title em {
-      color: var(--uv-turquoise);
-      font-style: normal;
-      border-bottom: 4px solid var(--uv-gold);
-      padding-bottom: 2px;
-    }
-    .news-page .page-description {
-      max-width: 620px;
-      margin: 26px auto 0;
-      color: var(--np-muted);
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    /* ESTADO VACÍO CENTRADO */
-    .news-page .empty-state {
-      padding: clamp(64px, 8vw, 96px) clamp(24px, 4vw, 48px);
-      background: var(--np-soft);
-      border-top: 4px solid var(--uv-gold);
-      border-bottom: 4px solid var(--uv-turquoise);
-      margin-bottom: clamp(80px, 10vw, 120px);
-      text-align: center;
-    }
-    .news-page .empty-state h2 {
-      max-width: 720px;
-      margin: 0 auto;
-      color: var(--uv-navy);
-      font-family: var(--np-serif);
-      font-size: clamp(30px, 4.2vw, 50px);
-      font-weight: 700;
-      letter-spacing: -1.2px;
-      line-height: 1.08;
-    }
-    .news-page .empty-state p {
-      max-width: 520px;
-      margin: 22px auto 0;
-      color: var(--np-muted);
-      font-size: 14px;
-      line-height: 1.9;
-    }
-    .news-page .empty-state .text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 28px;
-      padding: 12px 22px;
-      background: var(--uv-navy);
-      border-bottom: 3px solid var(--uv-gold);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-    }
-    .news-page .empty-state .text-link:hover {
-      background: var(--uv-turquoise);
-      border-color: var(--uv-cyan);
-      color: #ffffff;
-    }
-
-    /* DARK SECTION CENTRADA */
-    .news-page .dark-section {
-      padding: clamp(80px, 10vw, 130px) 0;
-      background: var(--np-dark);
-      color: var(--np-light);
-      border-top: 4px solid var(--uv-gold);
-      text-align: center;
-    }
-    .news-page .dark-section .eyebrow {
-      background: rgba(0, 199, 194, 0.16);
-      color: var(--uv-cyan);
-    }
-    .news-page .dark-section .section-heading {
-      max-width: 780px;
-      margin: 0 auto;
-      font-family: var(--np-serif);
-      font-size: clamp(32px, 4.8vw, 58px);
-      font-weight: 700;
-      letter-spacing: -1.4px;
-      line-height: 1.08;
-      color: var(--np-light);
-    }
-    .news-page .dark-section .section-heading em {
-      color: var(--uv-gold);
-      font-style: normal;
-    }
-    .news-page .dark-section p {
-      max-width: 480px;
-      margin: 22px auto 0;
-      color: #d7e2ec;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sedes | UNIVO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/layouts.js" defer></script>
 </head>
-<body data-page="novedades">
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
   <div data-layout="header"></div>
 
-  <main id="main-content" class="news-page">
-
-    <section class="page-intro page-shell">
-      <span class="eyebrow">H&amp;R · Journal</span>
-      <h1 class="page-title">Lo nuevo.<br><em>Lo que viene.</em></h1>
-      <p class="page-description">
-        Un espacio para compartir lanzamientos, campañas,
-        colecciones y acontecimientos de Hernández &amp; Romero.
-      </p>
-    </section>
-
-    <section class="page-shell">
-      <div class="empty-state">
-        <span class="eyebrow">Próximamente</span>
-        <h2>Estamos preparando algo nuevo.</h2>
-        <p>Muy pronto encontrarás aquí nuestras novedades, lanzamientos y noticias.</p>
-        <a class="text-link" href="tienda.html">Ir a tienda →</a>
-      </div>
-    </section>
-
-    <section class="dark-section">
+  <main id="main-content" class="locations-page">
+    <section class="page-intro">
       <div class="page-shell">
-        <span class="eyebrow">H&amp;R · Actualidad</span>
-        <h2 class="section-heading">Cada lanzamiento tiene una <em>historia.</em></h2>
-        <p>Este será el espacio para descubrirlo.</p>
+        <span class="eyebrow">Ubicaciones</span>
+        <h1 class="page-title">Nuestras sedes y atención</h1>
+        <p class="page-description">
+          Encuentra información general sobre la atención presencial y los canales disponibles para orientarte.
+        </p>
       </div>
     </section>
 
+    <section class="page-shell location-section">
+      <div class="location-placeholder">
+        <h2>Atención presencial y orientación</h2>
+        <p>
+          Acércate a nuestros puntos de atención durante los días hábiles para resolver consultas generales, recibir orientación y conocer las actividades vigentes.
+        </p>
+        <a class="whatsapp-link" href="novedades.html">Ver novedades</a>
+      </div>
+    </section>
   </main>
 
   <div data-layout="footer"></div>
-  <script src="layouts/layouts.js" defer></script>
-
 </body>
 </html>
