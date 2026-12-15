@@ -39,17 +39,12 @@
       --se-gold: #b5a17d;
       --se-border: rgba(36, 35, 31, 0.14);
 
-      /* ⚠️ Ajusta esta variable a la altura real del header fijo.
-         Si tu header NO es fijo, ponlo en 0px. */
-      --se-header-h: 88px;
-
       display: flex;
       flex-direction: column;
       width: 100%;
       min-width: 0;
       height: 100vh;
       height: 100dvh;
-      padding-top: var(--se-header-h);
       overflow: hidden;
       background: var(--se-cream);
       color: var(--se-ink);
@@ -185,10 +180,6 @@
     }
 
     /* ---------------- RESPONSIVE ---------------- */
-    @media (max-width: 760px) {
-      .store-embed-page { --se-header-h: 64px; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .store-embed-page *,
       .store-embed-page *::before,
