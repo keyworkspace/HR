@@ -26,8 +26,7 @@
     /* =====================================================
        H&R · TIENDA EN LÍNEA (EMBED ZOHO COMMERCE)
        La tienda se carga dentro del sitio mediante un iframe
-       a pantalla completa. El header/footer siguen siendo los
-       del sitio (layouts.js).
+       de altura extendida. La página padre es la que scrollea.
     ===================================================== */
 
     .store-embed-page {
@@ -39,13 +38,22 @@
       --se-gold: #b5a17d;
       --se-border: rgba(36, 35, 31, 0.14);
 
+      /* 🔧 ALTURA DEL IFRAME
+         Ajusta este valor según cuánto contenido tenga la tienda:
+           · 250vh = 2.5x la altura de la pantalla (default)
+           · 300vh = tienda con muchos productos
+           · 400vh = tienda muy larga
+           · 150vh = tienda corta
+         Si ves ESPACIO BLANCO debajo de la tienda → baja el número.
+         Si ves la tienda CORTADA → sube el número. */
+      --zoho-height: 250vh;
+
       display: flex;
       flex-direction: column;
       width: 100%;
       min-width: 0;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
+      min-height: 100vh;
+      /* ❌ SIN height: 100dvh ni overflow: hidden → el padre scrollea */
       background: var(--se-cream);
       color: var(--se-ink);
       font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -63,17 +71,16 @@
     /* ---------------- MARCO DEL IFRAME ---------------- */
     .store-embed-page .se-frame-wrap {
       position: relative;
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow: hidden;
+      width: 100%;
+      flex: 0 0 auto;
+      /* sin altura fija: crece según el iframe */
       background: #ffffff;
-      isolation: isolate;
     }
 
     .store-embed-page .se-frame {
       display: block;
       width: 100%;
-      height: 100%;
+      height: var(--zoho-height);
       border: 0;
       background: #ffffff;
       opacity: 0;
@@ -85,7 +92,11 @@
     /* ---------------- LOADER ---------------- */
     .store-embed-page .se-loader {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100vh;           /* solo cubre el primer viewport */
+      max-height: 100vh;
       z-index: 2;
       display: flex;
       flex-direction: column;
@@ -106,6 +117,7 @@
     .store-embed-page .se-loader.is-hidden {
       opacity: 0;
       visibility: hidden;
+      pointer-events: none;
     }
 
     .store-embed-page .se-loader-dot {
@@ -122,7 +134,11 @@
     /* ---------------- FALLBACK ---------------- */
     .store-embed-page .se-fallback {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100vh;
+      max-height: 100vh;
       z-index: 3;
       display: none;
       flex-direction: column;
@@ -180,6 +196,13 @@
     }
 
     /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 760px) {
+      .store-embed-page {
+        /* En móvil la tienda suele ser más larga por el layout en columna */
+        --zoho-height: 320vh;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .store-embed-page *,
       .store-embed-page *::before,
@@ -201,7 +224,7 @@
     <!-- CONTENEDOR DEL EMBED -->
     <section class="se-frame-wrap">
 
-      <!-- LOADER -->
+      <!-- LOADER (cubre solo el primer viewport) -->
       <div class="se-loader" id="store-loader" aria-hidden="true">
         <span class="se-loader-dot" aria-hidden="true"></span>
         <span>Cargando tienda en línea…</span>
@@ -235,6 +258,7 @@
         referrerpolicy="strict-origin-when-cross-origin"
         allow="payment; clipboard-write; encrypted-media; autoplay; fullscreen"
         allowfullscreen
+        scrolling="no"
       ></iframe>
 
     </section>
@@ -247,7 +271,7 @@
   <!-- SISTEMA DE LAYOUTS -->
   <script src="layouts/layouts.js" defer></script>
 
-  <!-- LÓGICA DE CARGA DEL IFRAME -->
+  <!-- LÓGICA DE CARGA Y AJUSTE DE ALTURA -->
   <script>
     (function () {
       "use strict";
@@ -268,12 +292,43 @@
         }
       }, 12000);
 
+      /* Intento de auto-ajuste de altura.
+         Como Zoho es cross-origin, lo normal es que falle y se use
+         el valor CSS --zoho-height. Pero si algún día Zoho expone
+         su altura (same-origin o postMessage), esto la aprovecha. */
+      function tryAutoHeight() {
+        try {
+          var doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+          if (!doc) return;
+          var h = Math.max(
+            doc.documentElement ? doc.documentElement.scrollHeight : 0,
+            doc.body ? doc.body.scrollHeight : 0
+          );
+          if (h && h > 200) {
+            iframe.style.height = (h + 40) + "px";
+          }
+        } catch (e) {
+          /* Cross-origin: se ignora y queda el CSS var */
+        }
+      }
+
       iframe.addEventListener("load", function () {
         loaded = true;
         window.clearTimeout(fallbackTimer);
         if (loader)   loader.classList.add("is-hidden");
         if (fallback) fallback.classList.remove("is-visible");
         iframe.classList.add("is-ready");
+        tryAutoHeight();
+      });
+
+      /* Escucha postMessage: si Zoho (o algún día) envía su altura,
+         la usamos. Formato esperado: { type: "hr-resize", height: N } */
+      window.addEventListener("message", function (ev) {
+        if (!ev || !ev.data) return;
+        var d = ev.data;
+        if (typeof d === "object" && d.type === "hr-resize" && typeof d.height === "number") {
+          iframe.style.height = Math.max(400, d.height) + "px";
+        }
       });
 
       /* Seguridad extra: pasados 20 s ocultamos el loader aunque
