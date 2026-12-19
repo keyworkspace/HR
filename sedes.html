@@ -77,6 +77,47 @@
     .directory-page .channel h3 { margin:0 0 5px;color:var(--navy);font-size:17px;font-weight:800; }
     .directory-page .channel p { margin:0;color:var(--muted);font-size:12px;line-height:1.7; }
     .directory-page .channel-link { flex-shrink:0;color:var(--teal);font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:4px; }
+
+    /* ============================ BADGE DE ESTADO ============================ */
+    .directory-page .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .directory-page .status-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+      animation: status-pulse 2s ease-in-out infinite;
+    }
+    .directory-page .status-badge.open   { background: #E8F5E9; color: #1B5E20; }
+    .directory-page .status-badge.soon   { background: #FFF3CD; color: #8A6100; }
+    .directory-page .status-badge.closed { background: #FFEBEE; color: #B71C1C; }
+    @keyframes status-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .directory-page .channel-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .directory-page .channel-head h3 { margin: 0; }
+
     .directory-page .closing { padding:45px 0;background:var(--navy-dark);color:#fff; }
     .directory-page .closing-inner { display:flex;justify-content:space-between;align-items:center;gap:25px; }
     .directory-page .closing h2 { margin:0 0 6px;color:#fff;font-size:23px;font-weight:800; }
@@ -103,6 +144,9 @@
       .directory-page .closing-inner { align-items:flex-start;flex-direction:column; }
       .directory-page .hero-links { flex-direction:column;align-items:stretch; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .directory-page .status-badge::before { animation: none; }
+    }
   </style>
 </head>
 
@@ -128,7 +172,7 @@
     <div class="quickbar" aria-label="Resumen de horarios">
       <div class="container quickbar-inner">
         <span class="quickbar-item">Sede Central: todos los días, 8:00 a. m. – 4:00 p. m.</span>
-        <span class="quickbar-item">Colecturía: lunes a viernes, 2:00 p. m. – 4:00 p. m.</span>
+        <span class="quickbar-item">Colecturía: L–V 2:00–4:00 p. m. · S–D 9:00 a. m.–2:00 p. m.</span>
         <span class="quickbar-item">Tienda en línea: 24/7</span>
       </div>
     </div>
@@ -146,6 +190,10 @@
             <p>Acércate para recibir atención sobre nuestros productos, consultar tallas, coordinar pedidos y realizar gestiones relacionadas con las áreas disponibles. Para evitar información incorrecta, la dirección física se comunicará por los canales oficiales de H&amp;R.</p>
           </div>
           <div class="location-facts">
+            <div>
+              <span class="fact-label">Estado</span>
+              <span data-schedule="sede-central"></span>
+            </div>
             <div><span class="fact-label">Horario general</span><span class="fact-value">Todos los días · 8:00 a. m. a 4:00 p. m.</span></div>
             <div><span class="fact-label">Áreas de atención</span><span class="fact-value">Ventas y Colecturía</span></div>
             <div><span class="fact-label">Modalidad</span><span class="fact-value">Atención presencial</span></div>
@@ -174,6 +222,10 @@
               <p>Brinda atención a clientes interesados en nuestros productos. Orienta sobre prendas, tallas y disponibilidad; recibe solicitudes de compra y apoya la coordinación inicial de los pedidos realizados en la Sede Central.</p>
             </div>
             <div class="department-meta">
+              <div>
+                <span class="meta-label">Estado</span>
+                <span data-schedule="ventas"></span>
+              </div>
               <div><span class="meta-label">Ubicación</span><span class="meta-value">Sede Central</span></div>
               <div><span class="meta-label">Horario</span><span class="meta-value">Todos los días<br>8:00 a. m. – 4:00 p. m.</span></div>
               <div><span class="meta-label">Atención</span><span class="meta-value">Presencial</span></div>
@@ -188,14 +240,24 @@
               <p>Registra y verifica los pagos efectuados por los clientes, mantiene el control de ingresos y comprobantes, y atiende consultas relacionadas con pagos, cobros, devoluciones y reembolsos. También realiza el registro digital de los pagos reportados por el área correspondiente.</p>
             </div>
             <div class="department-meta">
+              <div>
+                <span class="meta-label">Estado</span>
+                <span data-schedule="colecturia"></span>
+              </div>
               <div><span class="meta-label">Ubicación</span><span class="meta-value">Sede Central</span></div>
-              <div><span class="meta-label">Horario de servicio</span><span class="meta-value">Lunes a viernes<br>2:00 p. m. – 4:00 p. m.</span></div>
+              <div>
+                <span class="meta-label">Horario de servicio</span>
+                <span class="meta-value">
+                  L–V · 2:00–4:00 p. m. (presencial)<br>
+                  S–D · 9:00 a. m.–2:00 p. m. (presencial o en línea)
+                </span>
+              </div>
               <div><span class="meta-label">WhatsApp</span><span class="meta-value"><a href="https://wa.me/50376314500" target="_blank" rel="noopener">7631-4500</a></span></div>
             </div>
           </article>
         </div>
 
-        <div class="notice"><strong>Atención por WhatsApp fuera del horario:</strong> puedes enviar tu consulta a Colecturía al 7631-4500 en cualquier momento. Los mensajes recibidos fuera del horario de servicio podrán ser atendidos durante el siguiente período de atención. El envío de una consulta no implica atención ni respuesta inmediata fuera del horario establecido.</div>
+        <div class="notice"><strong>Atención por WhatsApp fuera del horario:</strong> puedes enviar tu consulta a Colecturía al 7631-4500 en cualquier momento. Los mensajes recibidos fuera del horario de servicio podrán ser atendidos durante el siguiente período de atención. El envío de una consulta no implica atención ni respuesta inmediata fuera del horario establecido. <strong>Sábados y domingos:</strong> Colecturía atiende de 9:00 a. m. a 2:00 p. m., ya sea en la Sede Central o en línea (según disponibilidad del día).</div>
       </div>
     </section>
 
@@ -208,14 +270,20 @@
         <div class="channels">
           <article class="channel">
             <div>
-              <h3>Tienda en Línea</h3>
+              <div class="channel-head">
+                <h3>Tienda en Línea</h3>
+                <span data-schedule="tienda"></span>
+              </div>
               <p>Consulta el catálogo y realiza pedidos en cualquier momento. La plataforma está disponible las 24 horas, todos los días.</p>
             </div>
             <a class="channel-link" href="tienda.html">Ir a la tienda ↗</a>
           </article>
           <article class="channel">
             <div>
-              <h3>Colecturía por WhatsApp</h3>
+              <div class="channel-head">
+                <h3>Colecturía por WhatsApp</h3>
+                <span data-schedule="colecturia"></span>
+              </div>
               <p>Envía consultas relacionadas con pagos y comprobantes. La atención se realiza dentro del horario establecido para el departamento.</p>
             </div>
             <a class="channel-link" href="https://wa.me/50376314500" target="_blank" rel="noopener">Escribir al 7631-4500 ↗</a>
@@ -238,5 +306,110 @@
   <!-- Pie de página compartido de H&R -->
   <div data-layout="footer"></div>
   <script src="layouts/layouts.js" defer></script>
+
+  <!-- LÓGICA DE ESTADO DINÁMICO (Abierto / Por abrir / Por cerrar / Cerrado) -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ─── Horarios ───
+         days: 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
+         start / end: minutos desde medianoche (8:00 = 480, 16:00 = 960)
+         modality:
+           "presencial" → Abierto ahora
+           "online"     → Abierto ahora · En línea
+           "mixed"      → Abierto ahora · Sede o línea
+      */
+      var SCHEDULES = {
+        "sede-central": {
+          days: [0,1,2,3,4,5,6],
+          start: 8*60, end: 16*60,
+          modality: "presencial"
+        },
+        "ventas": {
+          days: [0,1,2,3,4,5,6],
+          start: 8*60, end: 16*60,
+          modality: "presencial"
+        },
+        "colecturia": [
+          { days: [1,2,3,4,5], start: 14*60, end: 16*60, modality: "presencial" },  // L–V 2–4 p. m.
+          { days: [0,6],       start:  9*60, end: 14*60, modality: "mixed" }        // S–D 9 a. m.–2 p. m. (sede o línea)
+        ],
+        "tienda": {
+          days: [0,1,2,3,4,5,6],
+          start: 0, end: 24*60,
+          alwaysOpen: true,
+          modality: "online"
+        }
+      };
+
+      function modalitySuffix(mod) {
+        if (mod === "mixed")  return " · Sede o línea";
+        if (mod === "online") return " · En línea";
+        return "";
+      }
+
+      function computeStatus(raw) {
+        var list = Array.isArray(raw) ? raw : [raw];
+        var now = new Date();
+        var day = now.getDay();
+        var minutes = now.getHours() * 60 + now.getMinutes();
+
+        // 24/7 → siempre abierto
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].alwaysOpen) {
+            return { label: "Abierto 24/7", cls: "open" };
+          }
+        }
+
+        // ¿Abierto ahora?
+        for (var j = 0; j < list.length; j++) {
+          var s = list[j];
+          if (s.days.indexOf(day) !== -1 && minutes >= s.start && minutes < s.end) {
+            var suffix = modalitySuffix(s.modality);
+            if (s.end - minutes <= 60) {
+              return { label: "Por cerrar" + suffix, cls: "soon" };
+            }
+            return { label: "Abierto ahora" + suffix, cls: "open" };
+          }
+        }
+
+        // ¿Abre en los próximos 60 min?
+        for (var k = 0; k < list.length; k++) {
+          var s2 = list[k];
+          if (s2.days.indexOf(day) !== -1) {
+            var toOpen = s2.start - minutes;
+            if (toOpen > 0 && toOpen <= 60) {
+              return { label: "Por abrir" + modalitySuffix(s2.modality), cls: "soon" };
+            }
+          }
+        }
+
+        return { label: "Cerrado", cls: "closed" };
+      }
+
+      function render() {
+        var els = document.querySelectorAll("[data-schedule]");
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i];
+          var key = el.getAttribute("data-schedule");
+          var sch = SCHEDULES[key];
+          if (!sch) continue;
+          var st = computeStatus(sch);
+          el.className = "status-badge " + st.cls;
+          el.textContent = st.label;
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", render);
+      } else {
+        render();
+      }
+
+      // Auto-refresh cada 60 s
+      setInterval(render, 60000);
+    })();
+  </script>
 </body>
 </html>
