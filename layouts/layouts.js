@@ -1,21 +1,12 @@
 /* =========================================================
    H&R · layouts/layouts.js
-   Inyecta header y footer en los contenedores:
-     <div data-layout="header"></div>
-     <div data-layout="footer"></div>
-
-   Páginas existentes (junio 2025):
-     index.html · novedades.html · tienda.html ·
-     education.html · sedes.html · sobre-nosotros.html · 404.html
-
-   Regla de oro: TODOS los href son relativos a la raíz.
+   Header y footer compartidos.
 ========================================================= */
 (function () {
   "use strict";
 
   var PAGE = (document.body && document.body.getAttribute("data-page")) || "";
 
-  /* ─── Navegación principal (solo páginas existentes) ─── */
   var NAV = [
     { href: "index.html",          label: "Inicio",           key: "inicio" },
     { href: "novedades.html",      label: "Novedades",        key: "novedades" },
@@ -25,16 +16,14 @@
     { href: "sobre-nosotros.html", label: "Sobre nosotros",   key: "sobre-nosotros" }
   ];
 
-  /* ─── Enlaces del footer (solo páginas existentes) ─── */
   var FOOTER_NAV = [
-    { href: "tienda.html",         label: "Tienda" },
-    { href: "education.html",      label: "Education" },
-    { href: "sedes.html",          label: "Sedes y horarios" },
+    { href: "tienda.html",         label: "Tienda de ropa" },
+    { href: "education.html",      label: "H&R Education" },
+    { href: "sedes.html",          label: "Sedes y departamentos" },
     { href: "sobre-nosotros.html", label: "Sobre nosotros" },
     { href: "novedades.html",      label: "Novedades" }
   ];
 
-  /* ─── HEADER ─── */
   function buildHeader() {
     var links = NAV.map(function (item) {
       var current = item.key === PAGE ? ' aria-current="page"' : "";
@@ -59,7 +48,6 @@
     );
   }
 
-  /* ─── FOOTER ─── */
   function buildFooter() {
     var year = new Date().getFullYear();
 
@@ -73,7 +61,7 @@
 
           '<div class="site-footer-brand">' +
             '<a class="site-logo" href="index.html">Hernández <span>&amp;</span> Romero</a>' +
-            '<p>Moda y personalización textil. El Salvador.</p>' +
+            '<p>Tienda de ropa y sublimación de camisas por encargo. El Salvador.</p>' +
           '</div>' +
 
           '<nav class="site-footer-nav" aria-label="Explorar">' +
@@ -83,9 +71,10 @@
 
           '<nav class="site-footer-nav" aria-label="Atención">' +
             '<h4>Atención</h4>' +
-            '<a href="tienda.html">Compra directa</a>' +
+            '<a href="tienda.html">Tienda en línea</a>' +
             '<a href="sedes.html">Sede central</a>' +
-            '<a href="education.html#cotizar">Cotizar education</a>' +
+            '<a href="sedes.html#hr-print">HR Print</a>' +
+            '<a href="education.html#cotizar">Cotizar Education</a>' +
           '</nav>' +
 
         '</div>' +
@@ -96,7 +85,6 @@
     );
   }
 
-  /* ─── Inyección en el DOM ─── */
   function inject() {
     document.querySelectorAll('[data-layout="header"]').forEach(function (slot) {
       slot.innerHTML = buildHeader();
