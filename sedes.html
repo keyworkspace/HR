@@ -163,11 +163,90 @@
     .directory-page .meta-value a { color:var(--teal);text-decoration:underline;text-underline-offset:3px; }
     .directory-page .notice { margin-top:22px;padding:17px 20px;border-radius:7px;background:#EAF5F5;border-left:4px solid var(--teal);color:#315765;font-size:12px;line-height:1.8; }
     .directory-page .notice strong { color:var(--navy); }
-    .directory-page .channels { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px; }
-    .directory-page .channel { display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px;border:1px solid var(--line);border-radius:9px;background:#fff; }
-    .directory-page .channel h3 { margin:0 0 5px;color:var(--navy);font-size:17px;font-weight:800; }
-    .directory-page .channel p { margin:0;color:var(--muted);font-size:12px;line-height:1.7; }
-    .directory-page .channel-link { flex-shrink:0;color:var(--teal);font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:4px; }
+
+    /* ============================ INFORMACIÓN DE CONTACTO (AL FINAL) ============================ */
+    .directory-page .contact-section {
+      background: #F8FAFC;
+      padding: 68px 0 78px;
+      border-top: 1px solid var(--line);
+    }
+    .directory-page .contact-heading {
+      margin: 0 0 46px;
+      color: var(--navy);
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .directory-page .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px 36px;
+      align-items: start;
+      text-align: center;
+    }
+    .directory-page .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 8px;
+    }
+    .directory-page .contact-icon {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+    }
+    .directory-page .contact-icon.is-blue {
+      color: #2E9BD6;
+    }
+    .directory-page .contact-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .directory-page .contact-item h3 {
+      margin: 0 0 10px;
+      color: #5B6B7C;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .directory-page .contact-phone {
+      margin: 0;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+    .directory-page .contact-phone a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--yellow);
+    }
+    .directory-page .contact-address {
+      margin: 12px 0 0;
+      color: #64748B;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.65;
+      max-width: 300px;
+    }
+    .directory-page .contact-note {
+      margin: 6px 0 0;
+      color: #64748B;
+      font-size: 12px;
+      line-height: 1.6;
+    }
 
     /* ============================ BADGE DE ESTADO ============================ */
     .directory-page .status-badge {
@@ -200,19 +279,18 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.55; }
     }
-    .directory-page .channel-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 5px;
-    }
-    .directory-page .channel-head h3 { margin: 0; }
 
     .directory-page .closing { padding:45px 0;background:var(--navy-dark);color:#fff; }
     .directory-page .closing-inner { display:flex;justify-content:space-between;align-items:center;gap:25px; }
     .directory-page .closing h2 { margin:0 0 6px;color:#fff;font-size:23px;font-weight:800; }
     .directory-page .closing p { margin:0;color:#C8D7E4;font-size:12px; }
+
+    @media(max-width:900px) {
+      .directory-page .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 38px 24px;
+      }
+    }
     @media(max-width:800px) {
       .directory-page .department { grid-template-columns:54px minmax(0,1fr);gap:16px; }
       .directory-page .department-meta { grid-column:2;padding:14px 0 0;border-left:0;border-top:1px solid #E8EEF2;grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -224,13 +302,13 @@
       .directory-page .section { padding:58px 0; }
       .directory-page .location-card { padding:20px 18px 28px; margin-top:28px; }
       .directory-page .location-card h3 { font-size:22px; }
+      .directory-page .contact-section { padding:52px 0 60px; }
+      .directory-page .contact-grid { grid-template-columns: 1fr; gap: 34px; }
       .directory-page .directory-heading { display:block; }
       .directory-page .directory-count { display:block;margin-top:10px; }
       .directory-page .department { padding:23px 0; }
       .directory-page .department h3 { font-size:18px; }
       .directory-page .department-meta { grid-template-columns:1fr; }
-      .directory-page .channels { grid-template-columns:1fr; }
-      .directory-page .channel { align-items:flex-start;flex-direction:column; }
       .directory-page .closing-inner { align-items:flex-start;flex-direction:column; }
       .directory-page .hero-links { flex-direction:column;align-items:stretch; }
     }
@@ -374,33 +452,107 @@
       </div>
     </section>
 
-    <section class="section" id="canales">
+    <!-- INFORMACIÓN DE CONTACTO AL FINAL (FORMATO CUADRÍCULA + ICONOS) -->
+    <section class="contact-section" id="informacion-contacto" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="section-kicker">Canales de contacto</div>
-        <h2 class="section-title">También puedes atenderte en línea.</h2>
-        <p class="section-intro">Utiliza los canales digitales para consultar el catálogo o enviar una solicitud al departamento correspondiente.</p>
+        <h2 id="contact-heading" class="contact-heading">Sede Central</h2>
 
-        <div class="channels">
-          <article class="channel">
-            <div>
-              <div class="channel-head">
-                <h3>Tienda en Línea</h3>
-                <span data-schedule="tienda"></span>
-              </div>
-              <p>Consulta el catálogo y realiza pedidos en cualquier momento. La plataforma está disponible las 24 horas, todos los días.</p>
-            </div>
-            <a class="channel-link" href="tienda.html">Ir a la tienda ↗</a>
+        <div class="contact-grid">
+
+          <!-- 01 Conmutador / Sede Central -->
+          <article class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <h3>Conmutador · Sede Central</h3>
+            <p class="contact-phone">
+              Teléfono: <a href="tel:+50376787198">7678–7198</a>
+            </p>
+            <p class="contact-address">
+              Dirección: Carr. Guatajiagua – Yamabal<br>
+              Guatajiagua, El Salvador.
+            </p>
           </article>
-          <article class="channel">
-            <div>
-              <div class="channel-head">
-                <h3>Colecturía por WhatsApp</h3>
-                <span data-schedule="colecturia"></span>
-              </div>
-              <p>Envía consultas relacionadas con pagos y comprobantes. La atención se realiza dentro del horario establecido para el departamento.</p>
-            </div>
-            <a class="channel-link" href="https://wa.me/50376314500" target="_blank" rel="noopener">Escribir al 7631-4500 ↗</a>
+
+          <!-- 02 Área de Ventas -->
+          <article class="contact-item">
+            <span class="contact-icon is-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <h3>Área de Ventas</h3>
+            <p class="contact-phone">
+              Teléfono: <a href="tel:+50376787198">7678–7198</a>
+            </p>
+            <p class="contact-note">Atención presencial · Todos los días 8:00 a. m. – 4:00 p. m.</p>
           </article>
+
+          <!-- 03 Colecturía -->
+          <article class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </span>
+            <h3>Departamento de Colecturía</h3>
+            <p class="contact-phone">
+              WhatsApp: <a href="https://wa.me/50376314500" target="_blank" rel="noopener">7631–4500</a>
+            </p>
+            <p class="contact-note">L–V 2:00–4:00 p. m. · S–D 9:00 a. m.–2:00 p. m.</p>
+          </article>
+
+          <!-- 04 Tienda en Línea -->
+          <article class="contact-item">
+            <span class="contact-icon is-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="9" cy="21" r="1"/>
+                <circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              </svg>
+            </span>
+            <h3>Tienda en Línea</h3>
+            <p class="contact-phone">
+              Disponible 24/7
+            </p>
+            <p class="contact-note">Catálogo, pedidos y seguimiento en línea.</p>
+          </article>
+
+          <!-- 05 H&R Education -->
+          <article class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+                <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+              </svg>
+            </span>
+            <h3>H&amp;R Education</h3>
+            <p class="contact-phone">
+              Cotizaciones escolares
+            </p>
+            <p class="contact-note">Institutos, salones y equipos de emprendimiento.</p>
+          </article>
+
+          <!-- 06 Atención por WhatsApp -->
+          <article class="contact-item">
+            <span class="contact-icon is-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </span>
+            <h3>Atención por WhatsApp</h3>
+            <p class="contact-phone">
+              <a href="https://wa.me/50376314500" target="_blank" rel="noopener">7631–4500</a>
+            </p>
+            <p class="contact-note">Consultas sobre pagos, comprobantes y orientación general.</p>
+          </article>
+
         </div>
       </div>
     </section>
@@ -425,14 +577,6 @@
     (function () {
       "use strict";
 
-      /* ─── Horarios ───
-         days: 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
-         start / end: minutos desde medianoche (8:00 = 480, 16:00 = 960)
-         modality:
-           "presencial" → Abierto ahora
-           "online"     → Abierto ahora · En línea
-           "mixed"      → Abierto ahora · Sede o línea
-      */
       var SCHEDULES = {
         "sede-central": {
           days: [0,1,2,3,4,5,6],
@@ -445,8 +589,8 @@
           modality: "presencial"
         },
         "colecturia": [
-          { days: [1,2,3,4,5], start: 14*60, end: 16*60, modality: "presencial" },  // L–V 2–4 p. m.
-          { days: [0,6],       start:  9*60, end: 14*60, modality: "mixed" }        // S–D 9 a. m.–2 p. m. (sede o línea)
+          { days: [1,2,3,4,5], start: 14*60, end: 16*60, modality: "presencial" },
+          { days: [0,6],       start:  9*60, end: 14*60, modality: "mixed" }
         ],
         "tienda": {
           days: [0,1,2,3,4,5,6],
@@ -468,14 +612,12 @@
         var day = now.getDay();
         var minutes = now.getHours() * 60 + now.getMinutes();
 
-        // 24/7 → siempre abierto
         for (var i = 0; i < list.length; i++) {
           if (list[i].alwaysOpen) {
             return { label: "Abierto 24/7", cls: "open" };
           }
         }
 
-        // ¿Abierto ahora?
         for (var j = 0; j < list.length; j++) {
           var s = list[j];
           if (s.days.indexOf(day) !== -1 && minutes >= s.start && minutes < s.end) {
@@ -487,7 +629,6 @@
           }
         }
 
-        // ¿Abre en los próximos 60 min?
         for (var k = 0; k < list.length; k++) {
           var s2 = list[k];
           if (s2.days.indexOf(day) !== -1) {
@@ -520,7 +661,6 @@
         render();
       }
 
-      // Auto-refresh cada 60 s
       setInterval(render, 60000);
     })();
   </script>
