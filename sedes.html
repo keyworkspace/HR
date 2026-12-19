@@ -51,13 +51,104 @@
     .directory-page .section-kicker { margin-bottom:10px;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase; }
     .directory-page .section-title { margin:0;color:var(--navy);font-size:clamp(29px,4vw,43px);line-height:1.17;letter-spacing:-1.5px;font-weight:800; }
     .directory-page .section-intro { max-width:700px;margin:13px 0 0;color:var(--muted);font-size:14px;line-height:1.85; }
-    .directory-page .location-panel { display:grid;grid-template-columns:1.1fr .9fr;gap:36px;margin-top:34px;padding:34px;border:1px solid var(--line);border-left:5px solid var(--yellow);border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(6,49,93,.045); }
-    .directory-page .location-label { display:inline-block;margin-bottom:12px;padding:5px 10px;border-radius:4px;background:#E8F5F4;color:#087D7C;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase; }
-    .directory-page .location-panel h3 { margin:0 0 9px;color:var(--navy);font-size:25px;line-height:1.3;font-weight:800; }
-    .directory-page .location-panel p { margin:0;color:var(--muted);font-size:13px;line-height:1.85; }
-    .directory-page .location-facts { display:grid;gap:16px;align-content:center;padding-left:28px;border-left:1px solid var(--line); }
-    .directory-page .fact-label { display:block;margin-bottom:3px;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase; }
-    .directory-page .fact-value { display:block;color:var(--navy);font-size:14px;font-weight:800; }
+
+    /* ============================ TARJETA DE SEDE ============================ */
+    .directory-page .location-card {
+      max-width: 470px;
+      margin: 36px auto 0;
+      padding: 26px 26px 34px;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--navy);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 14px 38px rgba(6,49,93,.08);
+      text-align: center;
+    }
+    .directory-page .location-card-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 22px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--soft);
+    }
+    .directory-page .location-card-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .directory-page .location-card h3 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.6px;
+      line-height: 1.25;
+    }
+    .directory-page .location-card-status {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .directory-page .location-card-address {
+      margin: 0 0 4px;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .directory-page .location-card-phone {
+      margin: 14px 0 0;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .directory-page .location-card-phone a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--yellow);
+    }
+    .directory-page .location-card-facts {
+      display: grid;
+      gap: 6px;
+      margin: 20px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+    .directory-page .location-card-facts strong {
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .directory-page .location-card-map {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 30px;
+      margin-top: 24px;
+      border: 2px solid var(--navy);
+      border-radius: 999px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      transition: background .2s ease, color .2s ease;
+    }
+    .directory-page .location-card-map:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+    .directory-page .location-card-map:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 4px;
+    }
+
     .directory-page .directory-heading { display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px; }
     .directory-page .directory-count { flex-shrink:0;color:var(--muted);font-size:11px;font-weight:700; }
     .directory-page .department-list { border-top:1px solid var(--line); }
@@ -123,8 +214,6 @@
     .directory-page .closing h2 { margin:0 0 6px;color:#fff;font-size:23px;font-weight:800; }
     .directory-page .closing p { margin:0;color:#C8D7E4;font-size:12px; }
     @media(max-width:800px) {
-      .directory-page .location-panel { grid-template-columns:1fr;gap:24px; }
-      .directory-page .location-facts { padding:22px 0 0;border-left:0;border-top:1px solid var(--line); }
       .directory-page .department { grid-template-columns:54px minmax(0,1fr);gap:16px; }
       .directory-page .department-meta { grid-column:2;padding:14px 0 0;border-left:0;border-top:1px solid #E8EEF2;grid-template-columns:repeat(2,minmax(0,1fr)); }
     }
@@ -133,7 +222,8 @@
       .directory-page .hero { padding:76px 0 64px; }
       .directory-page h1 { letter-spacing:-1.5px; }
       .directory-page .section { padding:58px 0; }
-      .directory-page .location-panel { padding:23px; }
+      .directory-page .location-card { padding:20px 18px 28px; margin-top:28px; }
+      .directory-page .location-card h3 { font-size:22px; }
       .directory-page .directory-heading { display:block; }
       .directory-page .directory-count { display:block;margin-top:10px; }
       .directory-page .department { padding:23px 0; }
@@ -183,21 +273,44 @@
         <h2 class="section-title">Sede Central</h2>
         <p class="section-intro">La Sede Central concentra la atención presencial y la coordinación de los servicios de H&amp;R. En este espacio se encuentran las áreas de atención al cliente y gestión administrativa.</p>
 
-        <div class="location-panel">
-          <div>
-            <span class="location-label">Punto de atención presencial</span>
-            <h3>Hernández &amp; Romero</h3>
-            <p>Acércate para recibir atención sobre nuestros productos, consultar tallas, coordinar pedidos y realizar gestiones relacionadas con las áreas disponibles. Para evitar información incorrecta, la dirección física se comunicará por los canales oficiales de H&amp;R.</p>
+        <div class="location-card">
+          <div class="location-card-media">
+            <img
+              src="assets/ubi.jpg"
+              alt="Sede Central de Hernández & Romero en Guatajiagua, El Salvador"
+              loading="lazy"
+            >
           </div>
-          <div class="location-facts">
-            <div>
-              <span class="fact-label">Estado</span>
-              <span data-schedule="sede-central"></span>
-            </div>
-            <div><span class="fact-label">Horario general</span><span class="fact-value">Todos los días · 8:00 a. m. a 4:00 p. m.</span></div>
-            <div><span class="fact-label">Áreas de atención</span><span class="fact-value">Ventas y Colecturía</span></div>
-            <div><span class="fact-label">Modalidad</span><span class="fact-value">Atención presencial</span></div>
+
+          <h3>Sede Central</h3>
+
+          <div class="location-card-status">
+            <span data-schedule="sede-central"></span>
           </div>
+
+          <p class="location-card-address">
+            Carr. Guatajiagua – Yamabal<br>
+            Guatajiagua, El Salvador
+          </p>
+
+          <p class="location-card-phone">
+            Tel. <a href="tel:+50376787198">7678–7198</a>
+          </p>
+
+          <div class="location-card-facts">
+            <span><strong>Horario general:</strong> todos los días, 8:00 a. m. – 4:00 p. m.</span>
+            <span><strong>Áreas de atención:</strong> Ventas y Colecturía</span>
+            <span><strong>Modalidad:</strong> atención presencial</span>
+          </div>
+
+          <a
+            class="location-card-map"
+            href="https://maps.app.goo.gl/gLkBjg7V4zRGky1u5"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver mapa
+          </a>
         </div>
       </div>
     </section>
